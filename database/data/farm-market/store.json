@@ -1,0 +1,1984 @@
+{
+  "settings": {
+    "sitename": "Amber Meadow",
+    "multiple_language": "prefix",
+    "language": "en",
+    "ecommerce_base_currency": "USD",
+    "translations": {
+      "en": {
+        "title": "Amber Meadow",
+        "description": "Raw honey and farm food from small growers."
+      },
+      "vi": {
+        "title": "Amber Meadow",
+        "description": "Mật ong nguyên chất và nông sản từ nhà vườn nhỏ."
+      }
+    }
+  },
+  "theme_settings": {
+    "email": "hello@example.com",
+    "hotline": "1900 0000",
+    "spotlight_product": "wildflower-honey",
+    "home_widgets": "0",
+    "favourite_products": "comb-honey,forest-honey,breakfast-honey,honey-gift-box"
+  },
+  "theme_images": {
+    "hero_image": "slides/slide-1.jpg",
+    "hero_image_2": "slides/slide-2.jpg",
+    "hero_image_3": "slides/slide-3.jpg"
+  },
+  "widgets": {
+    "sidebar": [
+      {
+        "widget": "popular-posts",
+        "label": "Popular stories",
+        "data": {
+          "limit": 4
+        },
+        "translations": {
+          "vi": {
+            "label": "Bài đọc nhiều"
+          }
+        }
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "raw-honey",
+      "parent": null,
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "Raw honey",
+          "slug": "raw-honey",
+          "description": "Cold-strained honey, one harvest per jar."
+        },
+        "vi": {
+          "name": "Mật ong nguyên chất",
+          "slug": "mat-ong-nguyen-chat",
+          "description": "Mật ong lọc lạnh, mỗi hũ một vụ."
+        }
+      }
+    },
+    {
+      "slug": "hive-goods",
+      "parent": null,
+      "position": 1,
+      "translations": {
+        "en": {
+          "name": "From the hive",
+          "slug": "hive-goods",
+          "description": "Comb, wax and tools for the table."
+        },
+        "vi": {
+          "name": "Sản phẩm từ tổ ong",
+          "slug": "san-pham-tu-to-ong",
+          "description": "Tầng mật, sáp và dụng cụ."
+        }
+      }
+    },
+    {
+      "slug": "fresh-produce",
+      "parent": null,
+      "position": 2,
+      "translations": {
+        "en": {
+          "name": "Fresh produce",
+          "slug": "fresh-produce",
+          "description": "Vegetables, fruit and eggs from small farms."
+        },
+        "vi": {
+          "name": "Nông sản tươi",
+          "slug": "nong-san-tuoi",
+          "description": "Rau, quả và trứng từ nông trại nhỏ."
+        }
+      }
+    },
+    {
+      "slug": "pantry",
+      "parent": null,
+      "position": 3,
+      "translations": {
+        "en": {
+          "name": "Farm pantry",
+          "slug": "pantry",
+          "description": "Preserves, nuts and oil for the shelf."
+        },
+        "vi": {
+          "name": "Đồ khô nhà làm",
+          "slug": "do-kho-nha-lam",
+          "description": "Mứt, hạt và dầu cho gian bếp."
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "wildflower-honey",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "250g",
+            "500g",
+            "1kg"
+          ],
+          "translations": {
+            "en": {
+              "name": "Size",
+              "values": [
+                "250g",
+                "500g",
+                "1kg"
+              ]
+            },
+            "vi": {
+              "name": "Kích thước",
+              "values": [
+                "250g",
+                "500g",
+                "1kg"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/wildflower-honey.jpg",
+        "products/wildflower-honey-alt.jpg"
+      ],
+      "rating_avg": 4.9,
+      "rating_count": 38,
+      "categories": [
+        "raw-honey"
+      ],
+      "translations": {
+        "en": {
+          "name": "Wildflower honey",
+          "slug": "wildflower-honey",
+          "description": "Amber, floral and our everyday jar.",
+          "content": "<h3>About this jar</h3><p>Gathered from mixed meadow flowers through early summer.</p><h3>How to keep it</h3><p>Keep closed, at room temperature and out of the sun. Crystals are natural; stand the jar in warm water to soften. Not for infants under one year.</p>"
+        },
+        "vi": {
+          "name": "Mật ong hoa đồng",
+          "slug": "mat-ong-hoa-dong",
+          "description": "Màu hổ phách, thơm hoa, hũ dùng hằng ngày.",
+          "content": "<h3>Về hũ mật này</h3><p>Lấy từ nhiều loài hoa đồng cỏ đầu mùa hè.</p><h3>Cách bảo quản</h3><p>Đậy kín, để ở nhiệt độ phòng, tránh nắng. Mật kết tinh là bình thường; ngâm hũ trong nước ấm để tan. Không dùng cho trẻ dưới một tuổi.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-01-1",
+          "options": {
+            "Size": "250g"
+          },
+          "price": 900,
+          "compare_at_price": 1100,
+          "stock": 30,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "FM-01-2",
+          "options": {
+            "Size": "500g"
+          },
+          "price": 1600,
+          "compare_at_price": 1900,
+          "stock": 24,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        },
+        {
+          "sku": "FM-01-3",
+          "options": {
+            "Size": "1kg"
+          },
+          "price": 2900,
+          "compare_at_price": null,
+          "stock": 12,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "slug": "comb-honey",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "500g",
+            "1kg"
+          ],
+          "translations": {
+            "en": {
+              "name": "Size",
+              "values": [
+                "500g",
+                "1kg"
+              ]
+            },
+            "vi": {
+              "name": "Kích thước",
+              "values": [
+                "500g",
+                "1kg"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/comb-honey.jpg",
+        "products/comb-honey-alt.jpg",
+        "products/comb-honey-2.jpg"
+      ],
+      "rating_avg": 4.8,
+      "rating_count": 26,
+      "categories": [
+        "raw-honey",
+        "hive-goods"
+      ],
+      "translations": {
+        "en": {
+          "name": "Honey with comb in the jar",
+          "slug": "comb-honey",
+          "description": "A piece of capped comb in every jar.",
+          "content": "<h3>About this jar</h3><p>The comb is cut by hand and covered with honey from the same frame.</p><h3>How to keep it</h3><p>Keep closed, at room temperature and out of the sun. Crystals are natural; stand the jar in warm water to soften. Not for infants under one year.</p>"
+        },
+        "vi": {
+          "name": "Mật ong kèm tầng sáp",
+          "slug": "mat-ong-nguyen-tang",
+          "description": "Mỗi hũ có một miếng tầng mật vít nắp.",
+          "content": "<h3>Về hũ mật này</h3><p>Tầng mật cắt tay, rót mật cùng khung.</p><h3>Cách bảo quản</h3><p>Đậy kín, để ở nhiệt độ phòng, tránh nắng. Mật kết tinh là bình thường; ngâm hũ trong nước ấm để tan. Không dùng cho trẻ dưới một tuổi.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-02-1",
+          "options": {
+            "Size": "500g"
+          },
+          "price": 2400,
+          "compare_at_price": 2800,
+          "stock": 14,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "FM-02-2",
+          "options": {
+            "Size": "1kg"
+          },
+          "price": 4400,
+          "compare_at_price": null,
+          "stock": 8,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "forest-honey",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "250g",
+            "500g"
+          ],
+          "translations": {
+            "en": {
+              "name": "Size",
+              "values": [
+                "250g",
+                "500g"
+              ]
+            },
+            "vi": {
+              "name": "Kích thước",
+              "values": [
+                "250g",
+                "500g"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/forest-honey.jpg",
+        "products/forest-honey-alt.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 21,
+      "categories": [
+        "raw-honey"
+      ],
+      "translations": {
+        "en": {
+          "name": "Dark forest honey",
+          "slug": "forest-honey",
+          "description": "Deep, malty and less sweet.",
+          "content": "<h3>About this jar</h3><p>A darker honey from woodland forage, good with cheese and bread.</p><h3>How to keep it</h3><p>Keep closed, at room temperature and out of the sun. Crystals are natural; stand the jar in warm water to soften. Not for infants under one year.</p>"
+        },
+        "vi": {
+          "name": "Mật ong rừng sẫm màu",
+          "slug": "mat-ong-rung-sam-mau",
+          "description": "Đậm, thơm mạch nha, ít ngọt gắt.",
+          "content": "<h3>Về hũ mật này</h3><p>Mật sẫm từ hoa rừng, hợp với phô mai và bánh mì.</p><h3>Cách bảo quản</h3><p>Đậy kín, để ở nhiệt độ phòng, tránh nắng. Mật kết tinh là bình thường; ngâm hũ trong nước ấm để tan. Không dùng cho trẻ dưới một tuổi.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-03-1",
+          "options": {
+            "Size": "250g"
+          },
+          "price": 1200,
+          "compare_at_price": null,
+          "stock": 20,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "FM-03-2",
+          "options": {
+            "Size": "500g"
+          },
+          "price": 2100,
+          "compare_at_price": 2600,
+          "stock": 16,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "breakfast-honey",
+      "status": "published",
+      "brand": null,
+      "options": [],
+      "images": [
+        "products/breakfast-honey.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 17,
+      "categories": [
+        "raw-honey"
+      ],
+      "translations": {
+        "en": {
+          "name": "Breakfast table honey",
+          "slug": "breakfast-honey",
+          "description": "Runny, light and easy to drizzle.",
+          "content": "<h3>About this jar</h3><p>Spun early in the season, so it stays pourable for longer.</p><h3>How to keep it</h3><p>Keep closed, at room temperature and out of the sun. Crystals are natural; stand the jar in warm water to soften. Not for infants under one year.</p>"
+        },
+        "vi": {
+          "name": "Mật ong bữa sáng",
+          "slug": "mat-ong-bua-sang",
+          "description": "Lỏng, nhẹ, dễ rưới.",
+          "content": "<h3>Về hũ mật này</h3><p>Quay đầu vụ nên giữ độ lỏng lâu hơn.</p><h3>Cách bảo quản</h3><p>Đậy kín, để ở nhiệt độ phòng, tránh nắng. Mật kết tinh là bình thường; ngâm hũ trong nước ấm để tan. Không dùng cho trẻ dưới một tuổi.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-04-1",
+          "options": {},
+          "price": 1100,
+          "compare_at_price": 1300,
+          "stock": 28,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "honey-gift-box",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Set",
+          "values": [
+            "3 x 250g"
+          ],
+          "translations": {
+            "en": {
+              "name": "Set",
+              "values": [
+                "3 x 250g"
+              ]
+            },
+            "vi": {
+              "name": "Bộ",
+              "values": [
+                "3 x 250g"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/honey-gift-box.jpg"
+      ],
+      "rating_avg": 4.8,
+      "rating_count": 13,
+      "categories": [
+        "raw-honey"
+      ],
+      "translations": {
+        "en": {
+          "name": "Honey gift set",
+          "slug": "honey-gift-box",
+          "description": "Three jars packed for giving.",
+          "content": "<h3>What is inside</h3><p>Three harvests of our honey in a plain card box.</p><h3>How to keep it</h3><p>Keep closed, at room temperature and out of the sun. Crystals are natural; stand the jar in warm water to soften. Not for infants under one year.</p>"
+        },
+        "vi": {
+          "name": "Hộp quà mật ong",
+          "slug": "hop-qua-mat-ong",
+          "description": "Ba hũ đóng hộp để biếu tặng.",
+          "content": "<h3>Trong hộp có gì</h3><p>Ba vụ mật trong hộp giấy giản dị.</p><h3>Cách bảo quản</h3><p>Đậy kín, để ở nhiệt độ phòng, tránh nắng. Mật kết tinh là bình thường; ngâm hũ trong nước ấm để tan. Không dùng cho trẻ dưới một tuổi.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-05-1",
+          "options": {
+            "Set": "3 x 250g"
+          },
+          "price": 2800,
+          "compare_at_price": 3300,
+          "stock": 10,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "beeswax-candles",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Pack",
+          "values": [
+            "Set of 2"
+          ],
+          "translations": {
+            "en": {
+              "name": "Pack",
+              "values": [
+                "Set of 2"
+              ]
+            },
+            "vi": {
+              "name": "Bộ",
+              "values": [
+                "Set of 2"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/beeswax-candles.jpg",
+        "products/beeswax-candles-alt.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 11,
+      "categories": [
+        "hive-goods"
+      ],
+      "translations": {
+        "en": {
+          "name": "Beeswax candles",
+          "slug": "beeswax-candles",
+          "description": "Hand poured, with a soft honey scent.",
+          "content": "<h3>About it</h3><p>Pure wax and cotton wicks.</p><h3>Safety</h3><p>Never leave a burning candle unattended.</p>"
+        },
+        "vi": {
+          "name": "Nến sáp ong",
+          "slug": "nen-sap-ong",
+          "description": "Đổ thủ công, thơm mùi mật nhẹ.",
+          "content": "<h3>Về sản phẩm</h3><p>Sáp nguyên chất và bấc cotton.</p><h3>An toàn</h3><p>Không để nến cháy khi không có người.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-06-1",
+          "options": {
+            "Pack": "Set of 2"
+          },
+          "price": 1800,
+          "compare_at_price": null,
+          "stock": 18,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "honey-dipper",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Size",
+          "values": [
+            "One size"
+          ],
+          "translations": {
+            "en": {
+              "name": "Size",
+              "values": [
+                "One size"
+              ]
+            },
+            "vi": {
+              "name": "Kích thước",
+              "values": [
+                "One size"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/honey-dipper.jpg"
+      ],
+      "rating_avg": 4.4,
+      "rating_count": 7,
+      "categories": [
+        "hive-goods"
+      ],
+      "translations": {
+        "en": {
+          "name": "Wooden honey dipper",
+          "slug": "honey-dipper",
+          "description": "Lifts honey without the drips.",
+          "content": "<h3>About it</h3><p>Turned from hardwood with deep grooves.</p><h3>Care</h3><p>Wash by hand and dry well.</p>"
+        },
+        "vi": {
+          "name": "Que lấy mật bằng gỗ",
+          "slug": "que-lay-mat-go",
+          "description": "Lấy mật không nhỏ giọt.",
+          "content": "<h3>Về sản phẩm</h3><p>Tiện từ gỗ cứng, rãnh sâu.</p><h3>Bảo quản</h3><p>Rửa tay và lau khô.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-07-1",
+          "options": {
+            "Size": "One size"
+          },
+          "price": 450,
+          "compare_at_price": 600,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "vine-tomatoes",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Weight",
+          "values": [
+            "500g",
+            "1kg"
+          ],
+          "translations": {
+            "en": {
+              "name": "Weight",
+              "values": [
+                "500g",
+                "1kg"
+              ]
+            },
+            "vi": {
+              "name": "Khối lượng",
+              "values": [
+                "500g",
+                "1kg"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/vine-tomatoes.jpg",
+        "products/vine-tomatoes-alt.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 14,
+      "categories": [
+        "fresh-produce"
+      ],
+      "translations": {
+        "en": {
+          "name": "Vine-ripened tomatoes",
+          "slug": "vine-tomatoes",
+          "description": "Sweet, firm and picked red.",
+          "content": "<h3>From the farm</h3><p>Picked to order by growers we name on the delivery note.</p><h3>Keeping</h3><p>Keep cool and enjoy within a few days.</p>"
+        },
+        "vi": {
+          "name": "Cà chua chín cây",
+          "slug": "ca-chua-chin-cay",
+          "description": "Ngọt, chắc, hái khi đỏ.",
+          "content": "<h3>Từ nông trại</h3><p>Hái theo đơn, tên nhà vườn ghi trên phiếu giao.</p><h3>Bảo quản</h3><p>Để nơi mát và dùng trong vài ngày.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-08-1",
+          "options": {
+            "Weight": "500g"
+          },
+          "price": 350,
+          "compare_at_price": 450,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "FM-08-2",
+          "options": {
+            "Weight": "1kg"
+          },
+          "price": 600,
+          "compare_at_price": null,
+          "stock": 30,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "orchard-carrots",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Weight",
+          "values": [
+            "1kg"
+          ],
+          "translations": {
+            "en": {
+              "name": "Weight",
+              "values": [
+                "1kg"
+              ]
+            },
+            "vi": {
+              "name": "Khối lượng",
+              "values": [
+                "1kg"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/orchard-carrots.jpg",
+        "products/orchard-carrots-alt.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 8,
+      "categories": [
+        "fresh-produce"
+      ],
+      "translations": {
+        "en": {
+          "name": "Field carrots",
+          "slug": "orchard-carrots",
+          "description": "Crisp carrots straight from the soil.",
+          "content": "<h3>From the farm</h3><p>Picked to order by growers we name on the delivery note.</p><h3>Keeping</h3><p>Keep cool and enjoy within a few days.</p>"
+        },
+        "vi": {
+          "name": "Cà rốt tươi",
+          "slug": "ca-rot-tuoi",
+          "description": "Cà rốt giòn mới nhổ.",
+          "content": "<h3>Từ nông trại</h3><p>Hái theo đơn, tên nhà vườn ghi trên phiếu giao.</p><h3>Bảo quản</h3><p>Để nơi mát và dùng trong vài ngày.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-09-1",
+          "options": {
+            "Weight": "1kg"
+          },
+          "price": 320,
+          "compare_at_price": null,
+          "stock": 50,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "strawberries",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Weight",
+          "values": [
+            "250g",
+            "500g"
+          ],
+          "translations": {
+            "en": {
+              "name": "Weight",
+              "values": [
+                "250g",
+                "500g"
+              ]
+            },
+            "vi": {
+              "name": "Khối lượng",
+              "values": [
+                "250g",
+                "500g"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/strawberries.jpg",
+        "products/strawberries-alt.jpg"
+      ],
+      "rating_avg": 4.9,
+      "rating_count": 31,
+      "categories": [
+        "fresh-produce"
+      ],
+      "translations": {
+        "en": {
+          "name": "Highland strawberries",
+          "slug": "strawberries",
+          "description": "Small, fragrant and very ripe.",
+          "content": "<h3>From the farm</h3><p>Picked to order by growers we name on the delivery note.</p><h3>Keeping</h3><p>Keep cool and enjoy within a few days.</p>"
+        },
+        "vi": {
+          "name": "Dâu tây vùng cao",
+          "slug": "dau-tay",
+          "description": "Quả nhỏ, thơm, chín đậm.",
+          "content": "<h3>Từ nông trại</h3><p>Hái theo đơn, tên nhà vườn ghi trên phiếu giao.</p><h3>Bảo quản</h3><p>Để nơi mát và dùng trong vài ngày.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-10-1",
+          "options": {
+            "Weight": "250g"
+          },
+          "price": 500,
+          "compare_at_price": 650,
+          "stock": 20,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "FM-10-2",
+          "options": {
+            "Weight": "500g"
+          },
+          "price": 900,
+          "compare_at_price": null,
+          "stock": 12,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "apples",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Weight",
+          "values": [
+            "1kg"
+          ],
+          "translations": {
+            "en": {
+              "name": "Weight",
+              "values": [
+                "1kg"
+              ]
+            },
+            "vi": {
+              "name": "Khối lượng",
+              "values": [
+                "1kg"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/apples.jpg",
+        "products/apples-alt.jpg"
+      ],
+      "rating_avg": 4.3,
+      "rating_count": 6,
+      "categories": [
+        "fresh-produce"
+      ],
+      "translations": {
+        "en": {
+          "name": "Orchard apples",
+          "slug": "apples",
+          "description": "Crunchy with a tart finish.",
+          "content": "<h3>From the farm</h3><p>Picked to order by growers we name on the delivery note.</p><h3>Keeping</h3><p>Keep cool and enjoy within a few days.</p>"
+        },
+        "vi": {
+          "name": "Táo vườn",
+          "slug": "tao-vuon",
+          "description": "Giòn, hậu chua nhẹ.",
+          "content": "<h3>Từ nông trại</h3><p>Hái theo đơn, tên nhà vườn ghi trên phiếu giao.</p><h3>Bảo quản</h3><p>Để nơi mát và dùng trong vài ngày.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-11-1",
+          "options": {
+            "Weight": "1kg"
+          },
+          "price": 600,
+          "compare_at_price": 750,
+          "stock": 35,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "lemons",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Weight",
+          "values": [
+            "500g"
+          ],
+          "translations": {
+            "en": {
+              "name": "Weight",
+              "values": [
+                "500g"
+              ]
+            },
+            "vi": {
+              "name": "Khối lượng",
+              "values": [
+                "500g"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/lemons.jpg",
+        "products/lemons-alt.jpg"
+      ],
+      "rating_avg": 4.4,
+      "rating_count": 5,
+      "categories": [
+        "fresh-produce"
+      ],
+      "translations": {
+        "en": {
+          "name": "Unwaxed lemons",
+          "slug": "lemons",
+          "description": "Zest them without a second thought.",
+          "content": "<h3>From the farm</h3><p>Picked to order by growers we name on the delivery note.</p><h3>Keeping</h3><p>Keep cool and enjoy within a few days.</p>"
+        },
+        "vi": {
+          "name": "Chanh vàng không phủ sáp",
+          "slug": "chanh-vang",
+          "description": "Dùng được cả vỏ.",
+          "content": "<h3>Từ nông trại</h3><p>Hái theo đơn, tên nhà vườn ghi trên phiếu giao.</p><h3>Bảo quản</h3><p>Để nơi mát và dùng trong vài ngày.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-12-1",
+          "options": {
+            "Weight": "500g"
+          },
+          "price": 300,
+          "compare_at_price": null,
+          "stock": 40,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "free-range-eggs",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Weight",
+          "values": [
+            "10 eggs",
+            "30 eggs"
+          ],
+          "translations": {
+            "en": {
+              "name": "Weight",
+              "values": [
+                "10 eggs",
+                "30 eggs"
+              ]
+            },
+            "vi": {
+              "name": "Khối lượng",
+              "values": [
+                "10 eggs",
+                "30 eggs"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/free-range-eggs.jpg",
+        "products/free-range-eggs-alt.jpg"
+      ],
+      "rating_avg": 4.8,
+      "rating_count": 19,
+      "categories": [
+        "fresh-produce"
+      ],
+      "translations": {
+        "en": {
+          "name": "Free-range eggs",
+          "slug": "free-range-eggs",
+          "description": "From hens that roam all day.",
+          "content": "<h3>From the farm</h3><p>Picked to order by growers we name on the delivery note.</p><h3>Keeping</h3><p>Keep cool and enjoy within a few days.</p>"
+        },
+        "vi": {
+          "name": "Trứng gà thả vườn",
+          "slug": "trung-ga-tha-vuon",
+          "description": "Gà được thả cả ngày.",
+          "content": "<h3>Từ nông trại</h3><p>Hái theo đơn, tên nhà vườn ghi trên phiếu giao.</p><h3>Bảo quản</h3><p>Để nơi mát và dùng trong vài ngày.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-13-1",
+          "options": {
+            "Weight": "10 eggs"
+          },
+          "price": 450,
+          "compare_at_price": null,
+          "stock": 25,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "FM-13-2",
+          "options": {
+            "Weight": "30 eggs"
+          },
+          "price": 1200,
+          "compare_at_price": 1350,
+          "stock": 10,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "berry-jam",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Jar",
+          "values": [
+            "280g"
+          ],
+          "translations": {
+            "en": {
+              "name": "Jar",
+              "values": [
+                "280g"
+              ]
+            },
+            "vi": {
+              "name": "Hũ",
+              "values": [
+                "280g"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/berry-jam.jpg",
+        "products/berry-jam-alt.jpg"
+      ],
+      "rating_avg": 4.6,
+      "rating_count": 12,
+      "categories": [
+        "pantry"
+      ],
+      "translations": {
+        "en": {
+          "name": "Small-batch fruit jam",
+          "slug": "berry-jam",
+          "description": "Cooked in open pans with little sugar.",
+          "content": "<h3>About it</h3><p>Fruit, sugar and lemon. Nothing else.</p><h3>Keeping</h3><p>Refrigerate after opening.</p>"
+        },
+        "vi": {
+          "name": "Mứt trái cây mẻ nhỏ",
+          "slug": "mut-trai-cay",
+          "description": "Nấu chảo mở, ít đường.",
+          "content": "<h3>Về sản phẩm</h3><p>Trái cây, đường và chanh.</p><h3>Bảo quản</h3><p>Để tủ lạnh sau khi mở.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-14-1",
+          "options": {
+            "Jar": "280g"
+          },
+          "price": 750,
+          "compare_at_price": 900,
+          "stock": 26,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "walnuts",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Weight",
+          "values": [
+            "250g",
+            "500g"
+          ],
+          "translations": {
+            "en": {
+              "name": "Weight",
+              "values": [
+                "250g",
+                "500g"
+              ]
+            },
+            "vi": {
+              "name": "Khối lượng",
+              "values": [
+                "250g",
+                "500g"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/walnuts.jpg",
+        "products/walnuts-alt.jpg"
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 10,
+      "categories": [
+        "pantry"
+      ],
+      "translations": {
+        "en": {
+          "name": "Shelled walnuts",
+          "slug": "walnuts",
+          "description": "Buttery halves for baking and snacking.",
+          "content": "<h3>About it</h3><p>Cracked this season and packed airtight.</p><h3>Allergy note</h3><p>Contains tree nuts.</p>"
+        },
+        "vi": {
+          "name": "Nhân óc chó",
+          "slug": "qua-oc-cho",
+          "description": "Nửa hạt béo bùi để làm bánh, ăn vặt.",
+          "content": "<h3>Về sản phẩm</h3><p>Tách vụ này, đóng gói kín.</p><h3>Lưu ý dị ứng</h3><p>Có chứa hạt cây.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-15-1",
+          "options": {
+            "Weight": "250g"
+          },
+          "price": 800,
+          "compare_at_price": 950,
+          "stock": 30,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "sku": "FM-15-2",
+          "options": {
+            "Weight": "500g"
+          },
+          "price": 1500,
+          "compare_at_price": null,
+          "stock": 18,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "olive-oil",
+      "status": "published",
+      "brand": null,
+      "options": [
+        {
+          "name": "Bottle",
+          "values": [
+            "500ml"
+          ],
+          "translations": {
+            "en": {
+              "name": "Bottle",
+              "values": [
+                "500ml"
+              ]
+            },
+            "vi": {
+              "name": "Chai",
+              "values": [
+                "500ml"
+              ]
+            }
+          }
+        }
+      ],
+      "images": [
+        "products/olive-oil.jpg"
+      ],
+      "rating_avg": 4.7,
+      "rating_count": 9,
+      "categories": [
+        "pantry"
+      ],
+      "translations": {
+        "en": {
+          "name": "Extra virgin olive oil",
+          "slug": "olive-oil",
+          "description": "Grassy and peppery, for dressing.",
+          "content": "<h3>About it</h3><p>Cold extracted and bottled in small runs.</p><h3>Keeping</h3><p>Store away from light and heat.</p>"
+        },
+        "vi": {
+          "name": "Dầu ô liu nguyên chất",
+          "slug": "dau-o-liu",
+          "description": "Thơm cỏ, cay nhẹ, dùng trộn.",
+          "content": "<h3>Về sản phẩm</h3><p>Ép lạnh, đóng chai từng đợt nhỏ.</p><h3>Bảo quản</h3><p>Tránh ánh sáng và nhiệt.</p>"
+        }
+      },
+      "variants": [
+        {
+          "sku": "FM-16-1",
+          "options": {
+            "Bottle": "500ml"
+          },
+          "price": 1600,
+          "compare_at_price": 1900,
+          "stock": 15,
+          "allow_backorder": false,
+          "low_stock_threshold": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    }
+  ],
+  "coupons": [
+    {
+      "code": "HIVE10",
+      "type": "percent",
+      "value": 10,
+      "min_subtotal": 2000,
+      "max_discount": null,
+      "usage_limit": null,
+      "per_user_limit": null,
+      "free_shipping": false,
+      "auto_apply": false,
+      "stackable": false,
+      "is_active": true,
+      "expires_in_days": 365
+    },
+    {
+      "code": "FARMSHIP",
+      "type": "fixed",
+      "value": 0,
+      "min_subtotal": 3000,
+      "max_discount": null,
+      "usage_limit": null,
+      "per_user_limit": null,
+      "free_shipping": true,
+      "auto_apply": false,
+      "stackable": false,
+      "is_active": true,
+      "expires_in_days": 365
+    }
+  ],
+  "payment_methods": [
+    {
+      "driver": "cod",
+      "config": {},
+      "is_active": true,
+      "position": 0,
+      "translations": {
+        "en": {
+          "name": "Cash on delivery",
+          "instructions": "Pay when your parcel arrives."
+        },
+        "vi": {
+          "name": "Thanh toán khi nhận hàng",
+          "instructions": "Thanh toán khi nhận kiện hàng."
+        }
+      }
+    },
+    {
+      "driver": "bank_transfer",
+      "config": {},
+      "is_active": true,
+      "position": 1,
+      "translations": {
+        "en": {
+          "name": "Bank transfer",
+          "instructions": "Transfer to the account shown on your invoice, quoting the order number (demo: 000000)."
+        },
+        "vi": {
+          "name": "Chuyển khoản ngân hàng",
+          "instructions": "Chuyển khoản theo tài khoản trên hoá đơn, ghi mã đơn hàng (demo: 000000)."
+        }
+      }
+    }
+  ],
+  "shipping_zones": [
+    {
+      "name": "Vietnam",
+      "countries": [
+        "VN"
+      ],
+      "regions": null,
+      "is_active": true,
+      "position": 0,
+      "rates": [
+        {
+          "name": "Standard delivery",
+          "type": "flat",
+          "price": 250,
+          "min_subtotal": null,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 0
+        },
+        {
+          "name": "Free delivery",
+          "type": "free",
+          "price": 0,
+          "min_subtotal": 5000,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "name": "International",
+      "countries": [
+        "US",
+        "GB",
+        "AU",
+        "SG",
+        "JP"
+      ],
+      "regions": null,
+      "is_active": true,
+      "position": 1,
+      "rates": [
+        {
+          "name": "International parcel",
+          "type": "flat",
+          "price": 1800,
+          "min_subtotal": null,
+          "max_subtotal": null,
+          "is_active": true,
+          "position": 0
+        }
+      ]
+    }
+  ],
+  "blog_categories": [
+    {
+      "slug": "journal",
+      "translations": {
+        "en": {
+          "name": "Farm journal",
+          "slug": "journal",
+          "description": "Notes from the apiary and the fields."
+        },
+        "vi": {
+          "name": "Nhật ký nông trại",
+          "slug": "nhat-ky",
+          "description": "Ghi chép từ trại ong và ruộng vườn."
+        }
+      }
+    }
+  ],
+  "posts": [
+    {
+      "slug": "a-day-at-the-apiary",
+      "image": "journal/a-day-at-the-apiary.jpg",
+      "views": 240,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "A day at the apiary",
+          "slug": "a-day-at-the-apiary",
+          "description": "Opening a hive is mostly about moving slowly.",
+          "content": "<p>Opening a hive is mostly about moving slowly.</p><p>A little smoke, calm hands and a warm afternoon keep the colony settled while frames are checked.</p><h2>What we look for</h2><p>Capped cells, a laying queen and enough stores for the weeks ahead.</p>"
+        },
+        "vi": {
+          "title": "Một ngày ở trại ong",
+          "slug": "mot-ngay-o-trai-ong",
+          "description": "Mở thùng ong chủ yếu là làm thật chậm.",
+          "content": "<p>Mở thùng ong chủ yếu là làm thật chậm.</p><p>Chút khói, đôi tay bình tĩnh và buổi chiều ấm giúp đàn ong yên khi kiểm tra cầu.</p><h2>Chúng tôi xem gì</h2><p>Lỗ tổ đã vít nắp, ong chúa còn đẻ và đủ dự trữ cho những tuần tới.</p>"
+        }
+      }
+    },
+    {
+      "slug": "why-honey-crystallises",
+      "image": "journal/why-honey-crystallises.jpg",
+      "views": 180,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "Why honey turns solid",
+          "slug": "why-honey-crystallises",
+          "description": "Crystallised honey has not spoiled.",
+          "content": "<p>Crystallised honey has not spoiled.</p><p>Honey holds more sugar than water can keep dissolved, so glucose slowly forms crystals.</p><h2>Bringing it back</h2><p>Stand the jar in warm, not boiling, water and stir now and then.</p>"
+        },
+        "vi": {
+          "title": "Vì sao mật ong kết tinh",
+          "slug": "vi-sao-mat-ong-ket-tinh",
+          "description": "Mật kết tinh không phải mật hỏng.",
+          "content": "<p>Mật kết tinh không phải mật hỏng.</p><p>Mật chứa nhiều đường hơn lượng nước có thể hoà tan, nên glucose dần kết tinh.</p><h2>Làm tan lại</h2><p>Ngâm hũ trong nước ấm, không sôi, thỉnh thoảng khuấy.</p>"
+        }
+      }
+    },
+    {
+      "slug": "bees-and-your-garden",
+      "image": "journal/bees-and-your-garden.jpg",
+      "views": 150,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "Planting for bees",
+          "slug": "bees-and-your-garden",
+          "description": "A few flowering herbs help pollinators all season.",
+          "content": "<p>A few flowering herbs help pollinators all season.</p><p>Let some basil, thyme and mint bloom, and leave a shallow dish of water with stones.</p><h2>Skip the spray</h2><p>Avoid spraying anything while flowers are open.</p>"
+        },
+        "vi": {
+          "title": "Trồng hoa cho ong",
+          "slug": "trong-hoa-cho-ong",
+          "description": "Vài cây thảo mộc nở hoa giúp ong suốt mùa.",
+          "content": "<p>Vài cây thảo mộc nở hoa giúp ong suốt mùa.</p><p>Để húng quế, cỏ xạ hương, bạc hà ra hoa và đặt một đĩa nước nông có sỏi.</p><h2>Đừng phun thuốc</h2><p>Tránh phun khi hoa đang nở.</p>"
+        }
+      }
+    },
+    {
+      "slug": "eating-with-the-season",
+      "image": "journal/eating-with-the-season.jpg",
+      "views": 110,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "Eating with the season",
+          "slug": "eating-with-the-season",
+          "description": "Seasonal produce travels less and tastes more.",
+          "content": "<p>Seasonal produce travels less and tastes more.</p><p>Start with what the market has most of this week and plan meals around it.</p><h2>Waste less</h2><p>Use leafy tops in soups and freeze ripe fruit before it softens.</p>"
+        },
+        "vi": {
+          "title": "Ăn theo mùa",
+          "slug": "an-theo-mua",
+          "description": "Nông sản đúng mùa đi ít đường hơn và ngon hơn.",
+          "content": "<p>Nông sản đúng mùa đi ít đường hơn và ngon hơn.</p><p>Bắt đầu từ thứ chợ đang nhiều nhất tuần này rồi lên thực đơn.</p><h2>Bớt lãng phí</h2><p>Nấu canh lá ngọn và trữ đông trái chín trước khi mềm.</p>"
+        }
+      }
+    },
+    {
+      "slug": "a-spoon-of-honey",
+      "image": "journal/a-spoon-of-honey.jpg",
+      "views": 90,
+      "categories": [
+        "journal"
+      ],
+      "translations": {
+        "en": {
+          "title": "Five ways with a spoon of honey",
+          "slug": "a-spoon-of-honey",
+          "description": "Small uses that make ordinary food better.",
+          "content": "<p>Small uses that make ordinary food better.</p><p>Stir into yoghurt, glaze carrots, whisk into dressing, drizzle on cheese or sweeten warm tea.</p><h2>Go gently</h2><p>Add honey off the heat to keep its aroma.</p>"
+        },
+        "vi": {
+          "title": "Năm cách dùng mật ong",
+          "slug": "nam-cach-dung-mat-ong",
+          "description": "Những cách nhỏ làm món thường ngon hơn.",
+          "content": "<p>Những cách nhỏ làm món thường ngon hơn.</p><p>Trộn sữa chua, phết cà rốt, đánh sốt trộn, rưới phô mai hoặc pha trà ấm.</p><h2>Nhẹ tay</h2><p>Cho mật khi đã bớt nóng để giữ hương.</p>"
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "status": "published",
+      "template": "landing",
+      "translations": {
+        "en": {
+          "title": "Home",
+          "slug": "home",
+          "description": "Honey and farm food.",
+          "content": null
+        },
+        "vi": {
+          "title": "Trang chủ",
+          "slug": "trang-chu",
+          "description": "Mật ong và nông sản.",
+          "content": null
+        }
+      },
+      "blocks": [
+        {
+          "block": "hero",
+          "container": "content",
+          "display_order": 1,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": "hero",
+              "fields": {}
+            },
+            "vi": {
+              "label": "hero",
+              "fields": {}
+            }
+          }
+        },
+        {
+          "block": "spotlight",
+          "container": "content",
+          "display_order": 2,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": "spotlight",
+              "fields": {}
+            },
+            "vi": {
+              "label": "spotlight",
+              "fields": {}
+            }
+          }
+        },
+        {
+          "block": "best_sellers",
+          "container": "content",
+          "display_order": 3,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": "best_sellers",
+              "fields": {}
+            },
+            "vi": {
+              "label": "best_sellers",
+              "fields": {}
+            }
+          }
+        },
+        {
+          "block": "process",
+          "container": "content",
+          "display_order": 4,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": "process",
+              "fields": {}
+            },
+            "vi": {
+              "label": "process",
+              "fields": {}
+            }
+          }
+        },
+        {
+          "block": "journal",
+          "container": "content",
+          "display_order": 5,
+          "data": {},
+          "translations": {
+            "en": {
+              "label": "journal",
+              "fields": {}
+            },
+            "vi": {
+              "label": "journal",
+              "fields": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "About us",
+          "slug": "about",
+          "description": "About us",
+          "content": "<p>We are a demo farm shop bringing honey and produce from small growers to your table.</p><h2>What we stand for</h2><ul><li>Name where food comes from.</li><li>No blending and no added sugar in honey.</li><li>Pay growers fairly.</li></ul>"
+        },
+        "vi": {
+          "title": "Giới thiệu",
+          "slug": "gioi-thieu",
+          "description": "Giới thiệu",
+          "content": "<p>Chúng tôi là cửa hàng nông trại mẫu, đưa mật ong và nông sản từ nhà vườn nhỏ đến bàn ăn.</p><h2>Điều chúng tôi giữ</h2><ul><li>Ghi rõ nguồn gốc.</li><li>Mật không pha, không thêm đường.</li><li>Trả giá công bằng cho nhà vườn.</li></ul>"
+        }
+      }
+    },
+    {
+      "slug": "contact",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Contact",
+          "slug": "contact",
+          "description": "Contact",
+          "content": "<p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 1900 0000 (demo number).</p><p>We answer Monday to Saturday.</p>"
+        },
+        "vi": {
+          "title": "Liên hệ",
+          "slug": "lien-he",
+          "description": "Liên hệ",
+          "content": "<p>Gửi thư tới <a href=\"mailto:hello@example.com\">hello@example.com</a> hoặc gọi 1900 0000 (số mẫu).</p><p>Chúng tôi trả lời từ thứ Hai đến thứ Bảy.</p>"
+        }
+      }
+    },
+    {
+      "slug": "delivery",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Delivery",
+          "slug": "delivery",
+          "description": "Delivery",
+          "content": "<p>Orders leave the farm within two working days. Fresh produce ships only within Vietnam.</p>"
+        },
+        "vi": {
+          "title": "Giao hàng",
+          "slug": "giao-hang",
+          "description": "Giao hàng",
+          "content": "<p>Đơn rời nông trại trong hai ngày làm việc. Rau quả tươi chỉ giao trong Việt Nam.</p>"
+        }
+      }
+    },
+    {
+      "slug": "returns",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Returns and replacements",
+          "slug": "returns",
+          "description": "Returns and replacements",
+          "content": "<p>Tell us within seven days if something arrives damaged and we will replace or refund it.</p>"
+        },
+        "vi": {
+          "title": "Đổi trả",
+          "slug": "doi-tra",
+          "description": "Đổi trả",
+          "content": "<p>Báo trong bảy ngày nếu hàng hư hỏng, chúng tôi đổi hoặc hoàn tiền.</p>"
+        }
+      }
+    },
+    {
+      "slug": "payment-guide",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "How to pay",
+          "slug": "payment-guide",
+          "description": "How to pay",
+          "content": "<p>Pay cash on delivery or by bank transfer. This demo store takes no real payments.</p>"
+        },
+        "vi": {
+          "title": "Hướng dẫn thanh toán",
+          "slug": "huong-dan-thanh-toan",
+          "description": "Hướng dẫn thanh toán",
+          "content": "<p>Thanh toán khi nhận hàng hoặc chuyển khoản. Cửa hàng mẫu không thu tiền thật.</p>"
+        }
+      }
+    },
+    {
+      "slug": "privacy",
+      "status": "published",
+      "template": null,
+      "translations": {
+        "en": {
+          "title": "Privacy policy",
+          "slug": "privacy",
+          "description": "Privacy policy",
+          "content": "<p>We keep only what is needed to deliver your order. Replace this sample text with your own policy.</p>"
+        },
+        "vi": {
+          "title": "Chính sách bảo mật",
+          "slug": "chinh-sach-bao-mat",
+          "description": "Chính sách bảo mật",
+          "content": "<p>Chúng tôi chỉ giữ thông tin cần để giao đơn. Hãy thay đoạn mẫu này bằng chính sách của bạn.</p>"
+        }
+      }
+    }
+  ],
+  "menus": [
+    {
+      "name": "Main menu",
+      "location": "primary",
+      "items": [
+        {
+          "translations": {
+            "en": "Home",
+            "vi": "Trang chủ"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "type": "custom",
+          "link": "/"
+        },
+        {
+          "translations": {
+            "en": "Products",
+            "vi": "Sản phẩm"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "type": "custom",
+          "link": "/collections/all",
+          "children": [
+            {
+              "translations": {
+                "en": "Raw honey",
+                "vi": "Mật ong nguyên chất"
+              },
+              "box_key": "product-categories",
+              "display_order": 0,
+              "type": "category",
+              "category": "raw-honey"
+            },
+            {
+              "translations": {
+                "en": "From the hive",
+                "vi": "Sản phẩm từ tổ ong"
+              },
+              "box_key": "product-categories",
+              "display_order": 1,
+              "type": "category",
+              "category": "hive-goods"
+            },
+            {
+              "translations": {
+                "en": "Fresh produce",
+                "vi": "Nông sản tươi"
+              },
+              "box_key": "product-categories",
+              "display_order": 2,
+              "type": "category",
+              "category": "fresh-produce"
+            },
+            {
+              "translations": {
+                "en": "Farm pantry",
+                "vi": "Đồ khô nhà làm"
+              },
+              "box_key": "product-categories",
+              "display_order": 3,
+              "type": "category",
+              "category": "pantry"
+            }
+          ]
+        },
+        {
+          "translations": {
+            "en": "News",
+            "vi": "Tin tức"
+          },
+          "box_key": "custom",
+          "display_order": 2,
+          "type": "custom",
+          "link": "/categories/journal"
+        },
+        {
+          "translations": {
+            "en": "Contact",
+            "vi": "Liên hệ"
+          },
+          "box_key": "custom",
+          "display_order": 3,
+          "type": "custom",
+          "link": "/contact"
+        },
+        {
+          "translations": {
+            "en": "About",
+            "vi": "Giới thiệu"
+          },
+          "box_key": "custom",
+          "display_order": 4,
+          "type": "custom",
+          "link": "/about"
+        }
+      ]
+    },
+    {
+      "name": "Customer information",
+      "location": "footer_support",
+      "items": [
+        {
+          "translations": {
+            "en": "About us",
+            "vi": "Về chúng tôi"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "type": "custom",
+          "link": "/about"
+        },
+        {
+          "translations": {
+            "en": "Contact",
+            "vi": "Liên hệ"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "type": "custom",
+          "link": "/contact"
+        },
+        {
+          "translations": {
+            "en": "News",
+            "vi": "Tin tức"
+          },
+          "box_key": "custom",
+          "display_order": 2,
+          "type": "custom",
+          "link": "/categories/journal"
+        },
+        {
+          "translations": {
+            "en": "How to pay",
+            "vi": "Cách thanh toán"
+          },
+          "box_key": "custom",
+          "display_order": 3,
+          "type": "custom",
+          "link": "/payment-guide"
+        }
+      ]
+    },
+    {
+      "name": "Purchase policies",
+      "location": "footer_policy",
+      "items": [
+        {
+          "translations": {
+            "en": "Delivery",
+            "vi": "Giao hàng"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "type": "custom",
+          "link": "/delivery"
+        },
+        {
+          "translations": {
+            "en": "Returns",
+            "vi": "Đổi trả"
+          },
+          "box_key": "custom",
+          "display_order": 1,
+          "type": "custom",
+          "link": "/returns"
+        },
+        {
+          "translations": {
+            "en": "Privacy",
+            "vi": "Bảo mật"
+          },
+          "box_key": "custom",
+          "display_order": 2,
+          "type": "custom",
+          "link": "/privacy"
+        }
+      ]
+    },
+    {
+      "name": "Sidebar categories",
+      "location": "shop_sidebar",
+      "items": [
+        {
+          "translations": {
+            "en": "All products",
+            "vi": "Tất cả sản phẩm"
+          },
+          "box_key": "custom",
+          "display_order": 0,
+          "type": "custom",
+          "link": "/collections/all"
+        },
+        {
+          "translations": {
+            "en": "Raw honey",
+            "vi": "Mật ong nguyên chất"
+          },
+          "box_key": "product-categories",
+          "display_order": 1,
+          "type": "category",
+          "category": "raw-honey"
+        },
+        {
+          "translations": {
+            "en": "From the hive",
+            "vi": "Sản phẩm từ tổ ong"
+          },
+          "box_key": "product-categories",
+          "display_order": 2,
+          "type": "category",
+          "category": "hive-goods"
+        },
+        {
+          "translations": {
+            "en": "Fresh produce",
+            "vi": "Nông sản tươi"
+          },
+          "box_key": "product-categories",
+          "display_order": 3,
+          "type": "category",
+          "category": "fresh-produce"
+        },
+        {
+          "translations": {
+            "en": "Farm pantry",
+            "vi": "Đồ khô nhà làm"
+          },
+          "box_key": "product-categories",
+          "display_order": 4,
+          "type": "category",
+          "category": "pantry"
+        },
+        {
+          "translations": {
+            "en": "News",
+            "vi": "Tin tức"
+          },
+          "box_key": "custom",
+          "display_order": 8,
+          "type": "custom",
+          "link": "/categories/journal"
+        },
+        {
+          "translations": {
+            "en": "Contact",
+            "vi": "Liên hệ"
+          },
+          "box_key": "custom",
+          "display_order": 9,
+          "type": "custom",
+          "link": "/contact"
+        }
+      ]
+    }
+  ]
+}
