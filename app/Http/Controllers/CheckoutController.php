@@ -40,6 +40,8 @@ class CheckoutController extends FrontendController
             'shippingRates' => $this->shippingRates($summary, $currency),
             'defaultCountry' => 'VN',
             'currency' => $currency,
+            'currencySymbol' => Currency::symbol($currency),
+            'currencyDecimals' => Currency::decimals($currency),
         ]);
     }
 

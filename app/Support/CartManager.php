@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Modules\Ecommerce\Models\Cart;
 use Modules\Ecommerce\Models\CartItem;
+use Modules\Ecommerce\Models\Coupon;
 use Modules\Ecommerce\Models\Order;
 use Modules\Ecommerce\Services\CartService;
 use Modules\Ecommerce\Support\CommerceException;
@@ -151,11 +152,25 @@ class CartManager
             'coupon_error' => $totals['coupon_error'] ?? null,
             'subtotal' => $totals['subtotal'],
             'discount' => $totals['discount'],
+            'free_shipping' => $this->hasFreeShippingCoupon($cart?->coupon_code, $totals['coupon_error'] ?? null),
             'total' => $totals['total'],
             'subtotal_formatted' => Price::format((int) $totals['subtotal'], $currency),
             'discount_formatted' => Price::format((int) $totals['discount'], $currency),
             'total_formatted' => Price::format((int) $totals['total'], $currency),
         ];
+    }
+
+    protected function hasFreeShippingCoupon(?string $code, ?string $couponError): bool
+    {
+        if (! is_string($code) || trim($code) === '' || $couponError !== null) {
+            return false;
+        }
+
+        $coupon = Coupon::query()
+            ->where('code', mb_strtoupper(trim($code)))
+            ->first();
+
+        return $coupon !== null && $coupon->isFreeShipping();
     }
 
     /**

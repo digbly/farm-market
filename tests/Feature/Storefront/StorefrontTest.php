@@ -3,6 +3,7 @@
 namespace Tests\Feature\Storefront;
 
 use Digbly\Core\Facades\Setting;
+use Digbly\Core\Models\Language;
 use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Ecommerce\Models\Cart;
@@ -206,7 +207,11 @@ class StorefrontTest extends TestCase
         $this->get('/checkout')
             ->assertOk()
             ->assertViewIs('frontend.pages.checkout')
-            ->assertSee('Cash on delivery');
+            ->assertSee('Cash on delivery')
+            ->assertSee('Shipping')
+            ->assertSee('$30.00')
+            ->assertSee('$220.00')
+            ->assertSee('shipping = 3000', false);
 
         $response = $this->post('/checkout', [
             'customer_name' => 'Nguyen Van A',
@@ -231,6 +236,67 @@ class StorefrontTest extends TestCase
             ->assertViewIs('frontend.pages.order-success')
             ->assertSee($order->number)
             ->assertSee('Nguyen Van A');
+    }
+
+    public function test_checkout_summary_shows_shipping_in_both_locales_and_updates_with_rate(): void
+    {
+        [, $variant] = $this->makeProduct('sony-tv', 19000, 22000, 5);
+        [, $rate] = $this->seedPaymentAndShipping();
+
+        $zone = ShippingZone::query()->firstOrFail();
+        $freeRate = ShippingRate::query()->create([
+            'zone_id' => $zone->id,
+            'name' => 'Free',
+            'type' => ShippingRate::TYPE_FREE,
+            'price' => 0,
+            'is_active' => true,
+            'position' => 1,
+        ]);
+
+        $this->post('/cart/items', ['variant_id' => $variant->id, 'quantity' => 1]);
+
+        Setting::set('multiple_language', 'prefix');
+        Language::query()->firstOrCreate(
+            ['code' => 'vi'],
+            ['name' => 'Tiếng Việt', 'is_default' => false],
+        );
+
+        $response = $this->get('/vi/checkout')
+            ->assertOk()
+            ->assertViewIs('frontend.pages.checkout')
+            ->assertViewHas('shippingRates', fn (array $rates): bool => count($rates) === 2)
+            ->assertSee('Vận chuyển')
+            ->assertSee('$30.00')
+            ->assertSee('$220.00')
+            ->assertSee('shipping = 3000', false);
+
+        $response->assertSee('value="'.$rate->id.'"', false)
+            ->assertSee('value="'.$freeRate->id.'"', false)
+            ->assertSee('shipping = 0', false);
+    }
+
+    public function test_checkout_summary_honours_free_shipping_coupon(): void
+    {
+        [, $variant] = $this->makeProduct('sony-tv', 19000, 22000, 5);
+        $this->seedPaymentAndShipping();
+
+        Coupon::query()->create([
+            'code' => 'FARMSHIP',
+            'type' => Coupon::TYPE_FIXED,
+            'value' => 0,
+            'is_active' => true,
+            'free_shipping' => true,
+        ]);
+
+        $this->post('/cart/items', ['variant_id' => $variant->id, 'quantity' => 1]);
+        $this->post('/cart/coupon', ['coupon_code' => 'FARMSHIP'])->assertRedirect();
+
+        $this->get('/checkout')
+            ->assertOk()
+            ->assertViewHas('cartSummary', fn (array $summary): bool => ($summary['free_shipping'] ?? null) === true
+                && $summary['discount'] === 0)
+            ->assertSee('$190.00')
+            ->assertSee('$0.00');
     }
 
     public function test_home_blocks_render_dynamic_storefront_content(): void

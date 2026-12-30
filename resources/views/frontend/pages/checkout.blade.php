@@ -24,6 +24,22 @@
         $selectedShipping = old('shipping_rate_id', $shippingRates[0]['id'] ?? null);
         $selectedPayment = old('payment_method_id', $paymentMethods[0]['id'] ?? null);
         $noPaymentMethods = count($paymentMethods) === 0;
+        $currency = $currency ?? \Modules\Ecommerce\Support\Currency::base();
+        $currencySymbol = $currencySymbol ?? \Modules\Ecommerce\Support\Currency::symbol($currency);
+        $currencyDecimals = (int) ($currencyDecimals ?? \Modules\Ecommerce\Support\Currency::decimals($currency));
+        $freeShipping = (bool) ($cartSummary['free_shipping'] ?? false);
+        $selectedRate = collect($shippingRates)->first(fn (array $rate) => (string) ($rate['id'] ?? '') === (string) $selectedShipping);
+        $selectedShippingAmount = $freeShipping ? 0 : (int) ($selectedRate['amount'] ?? 0);
+        $summarySubtotal = (int) ($cartSummary['subtotal'] ?? 0);
+        $summaryTotal = max(0, $summarySubtotal - $discount) + $selectedShippingAmount;
+        $checkoutState = [
+            'subtotal' => $summarySubtotal,
+            'discount' => $discount,
+            'shipping' => $selectedShippingAmount,
+            'freeShipping' => $freeShipping,
+            'symbol' => $currencySymbol,
+            'decimals' => $currencyDecimals,
+        ];
         $inputClass = 'w-full border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/20';
         $labelClass = 'block text-sm font-medium text-slate-700';
     @endphp
@@ -39,7 +55,32 @@
             </a>
         </section>
     @else
-        <form action="{{ home_url('checkout', $locale) }}" method="post" novalidate>
+        <form
+            action="{{ home_url('checkout', $locale) }}"
+            method="post"
+            novalidate
+            x-data="{
+                ...{{ \Illuminate\Support\Js::from($checkoutState) }},
+                money(minor) {
+                    const value = Math.max(0, Math.round(minor));
+                    const factor = this.decimals > 0 ? 10 ** this.decimals : 1;
+                    let formatted;
+                    if (this.decimals > 0) {
+                        const whole = Math.floor(value / factor).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                        formatted = whole + '.' + String(value % factor).padStart(this.decimals, '0');
+                    } else {
+                        formatted = value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                    }
+                    return this.symbol + formatted;
+                },
+                get shippingFormatted() {
+                    return this.money(this.freeShipping ? 0 : this.shipping);
+                },
+                get totalFormatted() {
+                    return this.money(Math.max(0, this.subtotal - this.discount) + (this.freeShipping ? 0 : this.shipping));
+                },
+            }"
+        >
             @csrf
 
             @if ($errors->any())
@@ -161,7 +202,7 @@
                                     @php $rateId = (string) $rate['id']; $checked = (string) $selectedShipping === $rateId; @endphp
                                     <label class="flex cursor-pointer items-center justify-between gap-4 border px-4 py-3 transition {{ $checked ? 'border-clay bg-sand/50' : 'border-slate-200 hover:border-slate-300' }}">
                                         <span class="flex items-start gap-3">
-                                            <input type="radio" name="shipping_rate_id" value="{{ $rateId }}" @checked($checked) class="mt-0.5 h-4 w-4 accent-clay" required>
+                                            <input type="radio" name="shipping_rate_id" value="{{ $rateId }}" @checked($checked) @change="shipping = {{ (int) $rate['amount'] }}" class="mt-0.5 h-4 w-4 accent-clay" required>
                                             <span>
                                                 <span class="block text-sm font-semibold text-slate-900">{{ $rate['name'] }}</span>
                                             </span>
@@ -267,9 +308,16 @@
                                 </div>
                             @endif
 
+                            @if (count($shippingRates) > 0)
+                                <div class="flex items-center justify-between gap-4">
+                                    <dt class="text-slate-500">{{ $messages['shipping'] ?? 'Shipping' }}</dt>
+                                    <dd class="font-medium text-slate-900" x-text="shippingFormatted">{{ \App\Support\Price::format($selectedShippingAmount, $currency) }}</dd>
+                                </div>
+                            @endif
+
                             <div class="flex items-center justify-between gap-4 border-t border-dashed border-slate-200 pt-3">
                                 <dt class="text-base font-bold text-slate-900">{{ $messages['total'] ?? 'Total' }}</dt>
-                                <dd class="text-lg font-bold text-clay">{{ $cartSummary['total_formatted'] ?? '0₫' }}</dd>
+                                <dd class="text-lg font-bold text-clay" x-text="totalFormatted">{{ \App\Support\Price::format($summaryTotal, $currency) }}</dd>
                             </div>
                         </dl>
 
