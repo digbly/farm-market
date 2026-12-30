@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../views/frontend";
 @source "../views/errors";
+@source "../views/vendor";
 
 [x-cloak] {
     display: none !important;

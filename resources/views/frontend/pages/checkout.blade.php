@@ -204,7 +204,7 @@
                                         <span class="flex items-start gap-3">
                                             <input type="radio" name="shipping_rate_id" value="{{ $rateId }}" @checked($checked) @change="shipping = {{ (int) $rate['amount'] }}" class="mt-0.5 h-4 w-4 accent-clay" required>
                                             <span>
-                                                <span class="block text-sm font-semibold text-slate-900">{{ $rate['name'] }}</span>
+                                                <span class="block text-sm font-semibold text-slate-900">{{ \App\Support\StoreContent::shippingRateLabel($rate['name']) }}</span>
                                             </span>
                                         </span>
                                         <span class="shrink-0 text-sm font-semibold text-ink">{{ $rate['amount_formatted'] ?? '' }}</span>

@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Str;
+
 /**
  * Editable storefront copy. A value saved in the customizer wins; otherwise the
  * translated default for the active language is used.
@@ -79,6 +81,24 @@ class StoreContent
         $value = (int) theme_setting($key);
 
         return $value > 0 ? min($value, $max) : $default;
+    }
+
+    /**
+     * Localize the seeded shipping rate names while keeping custom admin-authored
+     * names unchanged when no translation exists.
+     */
+    public static function shippingRateLabel(?string $name): string
+    {
+        $name = trim((string) $name);
+
+        if ($name === '') {
+            return '';
+        }
+
+        $key = 'frontend.shipping_rate_'.str_replace('-', '_', Str::slug($name));
+        $translated = __($key);
+
+        return is_string($translated) && $translated !== $key ? $translated : $name;
     }
 
     /**

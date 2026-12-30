@@ -24,10 +24,10 @@
                 <p>{{ $text('address') }}</p>
                 <p>{{ $text('opening_hours') }}</p>
                 @if ($hotline !== '')
-                    <p><a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hover:text-honey">{{ $hotline }}</a></p>
+                    <p><a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="inline-flex min-h-6 items-center hover:text-honey">{{ $hotline }}</a></p>
                 @endif
                 @if ($email !== '')
-                    <p><a href="mailto:{{ $email }}" class="hover:text-honey">{{ $email }}</a></p>
+                    <p><a href="mailto:{{ $email }}" class="inline-flex min-h-6 items-center hover:text-honey">{{ $email }}</a></p>
                 @endif
             </address>
         </div>
@@ -43,7 +43,7 @@
                 </h2>
                 <ul class="mt-4 hidden space-y-2.5 sm:!block" :class="open && '!block'">
                     @forelse ($items as $item)
-                        <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'hover:text-honey'])</li>
+                        <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'inline-flex min-h-6 items-center hover:text-honey'])</li>
                     @empty
                         <li class="text-slate-400">{{ $messages['no_menu_items'] }}</li>
                     @endforelse

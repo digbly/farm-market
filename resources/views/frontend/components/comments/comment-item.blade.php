@@ -13,7 +13,7 @@
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span class="text-sm font-semibold text-slate-800">{{ $authorName }}</span>
-                <span class="text-xs text-slate-400">{{ $createdAt }}</span>
+                <span class="text-xs text-slate-500">{{ $createdAt }}</span>
             </div>
             <p class="mt-1.5 whitespace-pre-line text-sm leading-6 text-slate-600">{{ $comment['content'] ?? '' }}</p>
 

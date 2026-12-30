@@ -9,7 +9,7 @@
             @if (! empty($data['title']))
                 @include('frontend.components.title', ['title' => $data['title'], 'subtitle' => $data['description'] ?? null])
             @endif
-            @include('frontend.components.buy-box', ['product' => $product, 'points' => $points, 'heading' => 'h2', 'link' => true])
+            @include('frontend.components.buy-box', ['product' => $product, 'points' => $points, 'headingTag' => 'h2', 'link' => true])
         </div>
     </section>
 @endif

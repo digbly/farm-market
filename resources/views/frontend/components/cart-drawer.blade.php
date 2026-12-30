@@ -7,9 +7,62 @@
 @endphp
 
 <div
-    x-data="{ open: false }"
-    @open-cart.window="open = true"
-    @keydown.escape.window="open = false"
+    x-data="{
+        open: false,
+        lastFocused: null,
+        openDrawer(event) {
+            if (this.open) return;
+            const trigger = event && event.target && event.target.closest ? event.target.closest('button, a') : null;
+            this.lastFocused = trigger || document.activeElement;
+            this.open = true;
+            this.$nextTick(() => {
+                const root = this.$root;
+                if (root && root.parentElement) {
+                    Array.from(root.parentElement.children).forEach((el) => {
+                        if (el !== root) el.setAttribute('inert', '');
+                    });
+                }
+                this.$refs.closeButton?.focus();
+            });
+        },
+        closeDrawer() {
+            if (!this.open) return;
+            this.open = false;
+            const root = this.$root;
+            if (root && root.parentElement) {
+                Array.from(root.parentElement.children).forEach((el) => {
+                    if (el !== root) el.removeAttribute('inert');
+                });
+            }
+            this.$nextTick(() => {
+                if (this.lastFocused && this.lastFocused.isConnected) this.lastFocused.focus();
+                this.lastFocused = null;
+            });
+        },
+        trapFocus(event) {
+            if (!this.open || event.key !== 'Tab') return;
+            const panel = this.$refs.panel;
+            if (!panel) return;
+            const focusables = Array.from(panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'))
+                .filter((el) => el.offsetParent !== null);
+            if (focusables.length === 0) {
+                event.preventDefault();
+                return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+                event.preventDefault();
+                first.focus();
+            }
+        },
+    }"
+    @open-cart.window="openDrawer($event)"
+    @keydown.escape.window="closeDrawer()"
+    @keydown.window="trapFocus($event)"
     class="relative"
     data-cart-drawer
 >
@@ -23,7 +76,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        @click="open = false"
+        @click="closeDrawer()"
         class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm"
         aria-hidden="true"
     ></div>
@@ -38,6 +91,7 @@
         x-transition:leave="transition ease-in duration-200"
         x-transition:leave-start="translate-x-0"
         x-transition:leave-end="translate-x-full"
+        x-ref="panel"
         class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl"
         role="dialog"
         aria-modal="true"
@@ -56,7 +110,8 @@
             </h2>
             <button
                 type="button"
-                @click="open = false"
+                x-ref="closeButton"
+                @click="closeDrawer()"
                 class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-clay/30"
                 aria-label="{{ $messages['close'] ?? 'Close' }}"
             >

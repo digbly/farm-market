@@ -22,6 +22,7 @@
     x-init="if (! window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (! paused) go(1) }, 7000)"
     @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false"
 >
+    <h1 class="sr-only">{{ $slides[0]['title'] }}</h1>
     <div class="relative h-[24rem] sm:h-[28rem] lg:h-[36rem]">
         @foreach ($slides as $index => $slide)
             <div class="absolute inset-0 transition-opacity duration-700" :class="active === {{ $index }} ? 'opacity-100' : 'pointer-events-none opacity-0'" :aria-hidden="(active !== {{ $index }}).toString()" :inert="active !== {{ $index }}" @if ($index > 0) x-cloak @endif>
@@ -39,7 +40,9 @@
     </div>
     <div class="absolute inset-x-0 bottom-4 flex justify-center gap-2">
         @foreach ($slides as $index => $slide)
-            <button type="button" @click="active = {{ $index }}" class="h-2.5 rounded-full border border-ink transition-all" :class="active === {{ $index }} ? 'w-7 bg-honey' : 'w-2.5 bg-white'" aria-label="{{ __('frontend.slide_number', ['number' => $index + 1]) }}" :aria-current="(active === {{ $index }}).toString()"></button>
+            <button type="button" @click="active = {{ $index }}" class="flex h-6 min-w-6 items-center justify-center rounded-full" aria-label="{{ __('frontend.slide_number', ['number' => $index + 1]) }}" :aria-current="(active === {{ $index }}).toString()">
+                <span class="block h-2.5 rounded-full border border-ink transition-all" :class="active === {{ $index }} ? 'w-7 bg-honey' : 'w-2.5 bg-white'"></span>
+            </button>
         @endforeach
     </div>
 </section>

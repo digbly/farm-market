@@ -5,7 +5,7 @@
     $product = $product ?? [];
     $reviews = $reviews ?? [];
     $reviewStatus = $reviewStatus ?? null;
-    $productName = $product['name'] ?? ($heading ?? '');
+    $productName = $product['name'] ?? '';
     $locale = app()->getLocale();
     $variants = $product['variants'] ?? [];
     $options = $product['options'] ?? [];
@@ -146,7 +146,7 @@
                                             <span class="text-sm font-semibold text-slate-800">{{ $review['author'] ?? ($messages['verified_customer'] ?? 'Verified customer') }}</span>
                                         </div>
                                         @if ($reviewDate !== '')
-                                            <time class="text-xs text-slate-400" datetime="{{ $review['created_at'] }}">{{ $reviewDate }}</time>
+                                            <time class="text-xs text-slate-500" datetime="{{ $review['created_at'] }}">{{ $reviewDate }}</time>
                                         @endif
                                     </div>
                                     @if (! empty($review['title']))

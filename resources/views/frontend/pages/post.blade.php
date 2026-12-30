@@ -55,7 +55,7 @@
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
                 {{ $messages['comments'] ?? 'Comments' }}
-                <span class="text-sm font-semibold text-slate-400">({{ $comments['total'] ?? 0 }})</span>
+                <span class="text-sm font-semibold text-slate-500">({{ $comments['total'] ?? 0 }})</span>
             </h2>
 
             @if (! empty($commentStatus))

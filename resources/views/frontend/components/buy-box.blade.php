@@ -1,11 +1,11 @@
 {{--
     Gallery plus purchase card, shared by the home spotlight and the product page.
-    Expects $product; optionally $points (bullet list), $assurances, $heading (tag) and $link (link the title).
+    Expects $product; optionally $points (bullet list), $assurances, $headingTag (tag) and $link (link the title).
 --}}
 @php
     $messages = $messages ?? trans('frontend');
     $locale = app()->getLocale();
-    $heading = $heading ?? 'h1';
+    $headingTag = $headingTag ?? 'h1';
     $link = $link ?? false;
     $points = $points ?? [];
     $assurances = $assurances ?? [];
@@ -57,13 +57,13 @@
     </div>
 
     <div class="card-soft min-w-0 self-start p-5 sm:p-8">
-        <{{ $heading }} class="text-2xl font-bold uppercase leading-snug">
+        <{{ $headingTag }} class="text-2xl font-bold uppercase leading-snug">
             @if ($link)
                 <a href="{{ $product['url'] }}" class="hover:text-clay">{{ $product['name'] }}</a>
             @else
                 {{ $product['name'] }}
             @endif
-        </{{ $heading }}>
+        </{{ $headingTag }}>
 
         @if (! $link && (int) ($product['rating_count'] ?? 0) > 0)
             <p class="mt-2 text-sm">

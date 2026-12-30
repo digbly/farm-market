@@ -52,7 +52,6 @@ class ProductController extends FrontendController
                 'created_at' => $review->created_at?->toIso8601String(),
             ])->values()->all(),
             'reviewStatus' => session('review_status'),
-            'heading' => ProductPresenter::card($product)['name'],
             'locale' => app()->getLocale(),
         ]);
     }

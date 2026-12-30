@@ -166,7 +166,7 @@
                             <dt class="text-slate-500">
                                 {{ $messages['shipping'] ?? 'Shipping' }}
                                 @if (! empty($order['shipping_method']))
-                                    <span class="block text-xs text-slate-400">{{ $order['shipping_method'] }}</span>
+                                    <span class="block text-xs text-slate-500">{{ \App\Support\StoreContent::shippingRateLabel($order['shipping_method']) }}</span>
                                 @endif
                             </dt>
                             <dd class="font-medium text-slate-900">{{ $order['shipping_total_formatted'] ?? '0₫' }}</dd>

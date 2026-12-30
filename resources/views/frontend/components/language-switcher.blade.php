@@ -20,7 +20,7 @@
                 lang="{{ $code }}"
                 title="{{ $language->name }}"
                 @if (app()->getLocale() === $code) aria-current="true" @endif
-                class="text-xs uppercase tracking-widest {{ app()->getLocale() === $code ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100' }}"
+                class="inline-flex min-h-6 min-w-6 items-center justify-center px-0.5 text-xs uppercase tracking-widest {{ app()->getLocale() === $code ? 'font-bold underline underline-offset-4' : 'opacity-70 hover:opacity-100' }}"
             >{{ $code }}</a>
         @endforeach
     </nav>

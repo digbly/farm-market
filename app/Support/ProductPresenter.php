@@ -6,6 +6,7 @@ use Digbly\Core\Models\MediaItem;
 use Digbly\Core\Support\HtmlSanitizer;
 use Illuminate\Support\Collection;
 use Modules\Ecommerce\Models\Product;
+use Modules\Ecommerce\Models\ProductReview;
 use Modules\Ecommerce\Models\Variant;
 use Modules\Ecommerce\Support\Currency;
 
@@ -16,6 +17,9 @@ class ProductPresenter
 {
     /** @var array<string, array{url: ?string, thumb: ?string, alt: ?string}|null> */
     protected static array $mediaCache = [];
+
+    /** @var array<string, array{average: float, count: int}> */
+    protected static array $ratingCache = [];
 
     /**
      * @return array<string, mixed>
@@ -43,6 +47,7 @@ class ProductPresenter
         $defaultVariant = $active->first(fn (Variant $variant) => $variant->allow_backorder || (int) $variant->stock > 0) ?? $active->first();
 
         $slug = $translation?->slug;
+        $rating = self::approvedRating($product);
         $image = self::image($product);
         $gallery = self::gallery($product);
 
@@ -68,8 +73,8 @@ class ProductPresenter
             'discount_percent' => $discount,
             'on_sale' => $discount > 0,
             'in_stock' => $inStock,
-            'rating_avg' => (float) ($product->rating_avg ?? 0),
-            'rating_count' => (int) ($product->rating_count ?? 0),
+            'rating_avg' => $rating['average'],
+            'rating_count' => $rating['count'],
             'variants_count' => $active->count(),
             'default_variant_id' => $defaultVariant?->getKey(),
             'default_variant_in_stock' => $defaultVariant !== null && ($defaultVariant->allow_backorder || (int) $defaultVariant->stock > 0),
@@ -179,6 +184,33 @@ class ProductPresenter
 
         return $product->translate(app()->getLocale(), false)
             ?: $product->translate(setting('language', config('translatable.fallback_locale', 'en')), false);
+    }
+
+    /**
+     * Derive the displayed aggregate from approved reviews so the rating summary,
+     * product box and review list always agree.
+     *
+     * @return array{average: float, count: int}
+     */
+    protected static function approvedRating(Product $product): array
+    {
+        $key = $product->getKey().'|'.($product->updated_at?->getTimestamp() ?? 0);
+
+        if (array_key_exists($key, self::$ratingCache)) {
+            return self::$ratingCache[$key];
+        }
+
+        $query = ProductReview::query()
+            ->where('product_id', $product->getKey())
+            ->where('is_approved', true);
+
+        $count = (clone $query)->count();
+        $average = $count > 0 ? (float) (clone $query)->avg('rating') : 0.0;
+
+        return self::$ratingCache[$key] = [
+            'average' => round($average, 2),
+            'count' => $count,
+        ];
     }
 
     /**

@@ -44,13 +44,13 @@
 
             <div class="flex items-center justify-end gap-4">
                 @if ($hotline !== '')
-                    <p class="hidden text-sm font-bold uppercase xl:block">{{ __('frontend.hotline') }}: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="text-honey">{{ $hotline }}</a></p>
+                    <p class="hidden text-sm font-bold uppercase xl:block">{{ __('frontend.hotline') }}: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="inline-flex min-h-6 items-center text-honey">{{ $hotline }}</a></p>
                 @endif
 
                 @include('frontend.components.language-switcher')
 
                 @if (Route::has('login'))
-                    <a href="{{ route('login') }}" class="{{ $iconButton }} hidden sm:block" aria-label="{{ $messages['login'] }}">
+                    <a href="{{ \App\Support\AuthRoutes::url('login') }}" class="{{ $iconButton }} hidden sm:block" aria-label="{{ $messages['login'] }}">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.5 3.500-7 8-7s8 2.500 8 7" /></svg>
                     </a>
                 @endif
@@ -87,6 +87,9 @@
                 @empty
                     <p class="py-3 text-sm">{{ $messages['no_menu_items'] }}</p>
                 @endforelse
+                @if (Route::has('login'))
+                    <a href="{{ \App\Support\AuthRoutes::url('login') }}" class="{{ $mobileLink }}">{{ $messages['login'] }}</a>
+                @endif
                 @if ($hotline !== '')
                     <p class="py-3 text-sm">{{ __('frontend.hotline') }}: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="font-bold text-honey">{{ $hotline }}</a></p>
                 @endif
@@ -94,8 +97,8 @@
         </div>
     </header>
 
-    {{-- Floating basket tab on the right edge. --}}
-    <button type="button" @click="$dispatch('open-cart')" class="fixed right-0 top-48 max-sm:top-auto max-sm:bottom-20 z-30 flex items-center gap-1 rounded-l-full bg-honey py-3 pl-4 pr-3 text-ink shadow-lg" aria-label="{{ $messages['cart_title'] }} ({{ $cartCount }})">
+    {{-- Floating basket tab on the right edge; hidden on narrow screens where the sticky header cart handles it. --}}
+    <button type="button" @click="$dispatch('open-cart')" class="fixed right-0 top-48 z-30 hidden items-center gap-1 rounded-l-full bg-honey py-3 pl-4 pr-3 text-ink shadow-lg sm:flex" aria-label="{{ $messages['cart_title'] }} ({{ $cartCount }})">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.500" /><circle cx="18" cy="20" r="1.500" /><path d="M2 3h3l2.500 12h11.500l2-8H6" /></svg>
         <span class="flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold">{{ $cartCount }}</span>
     </button>
