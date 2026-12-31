@@ -2,6 +2,8 @@
 
 @section('title'){{ $heading ?? '' }}@endsection
 
+@section('meta_description'){{ \App\Support\PageMeta::description($metaDescription ?? null) }}@endsection
+
 @if (($template ?? null) !== null && ($blocks ?? []) !== [])
     @section('full')
         @foreach ($template['blocks'] ?? [] as $container => $containerLabel)

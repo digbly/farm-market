@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Storefront;
 
+use App\Support\NavigationData;
 use Digbly\Core\Auth\Models\User;
 use Digbly\Core\Models\MediaItem;
 use Digbly\Core\Models\Menus\Menu;
@@ -51,7 +52,11 @@ class DemoSeedSmokeTest extends TestCase
             ->assertViewIs('frontend.pages.product')
             ->assertSee('$16.00')
             ->assertSee('500g');
-        $this->get('/vi/products/mat-ong-hoa-dong')->assertOk()->assertSee('Kích thước');
+        $this->get('/vi/products/mat-ong-hoa-dong')
+            ->assertOk()
+            ->assertSee('Kích thước')
+            ->assertSee('16,00 US$')
+            ->assertSee('href="'.url('/products/wildflower-honey').'"', false);
         $this->get('/search?q=honey')->assertOk()->assertViewIs('frontend.pages.search')->assertSee('Dark forest honey');
         $this->get('/cart')->assertOk()->assertViewIs('frontend.pages.cart');
         $this->get('/categories/journal')->assertOk()->assertViewIs('frontend.pages.category')->assertSee('Popular stories');
@@ -59,6 +64,48 @@ class DemoSeedSmokeTest extends TestCase
         $this->get('/about')->assertOk()->assertViewIs('frontend.pages.page');
         $this->get('/vi/gioi-thieu')->assertOk()->assertViewIs('frontend.pages.page');
         $this->get('/does-not-exist')->assertNotFound()->assertSee('Page not found');
+    }
+
+    public function test_metadata_sidebars_footer_accordions_and_locale_switcher_use_localized_canonical_urls(): void
+    {
+        $home = $this->get('/')->assertOk();
+        $home->assertSee('<meta name="description" content="Honey and farm food.">', false)
+            ->assertSee('<link rel="canonical" href="'.url('/').'">', false)
+            ->assertSee('<meta property="og:title" content="Amber Meadow">', false)
+            ->assertSee('<meta property="og:description" content="Honey and farm food.">', false)
+            ->assertSee('hreflang="vi" href="'.url('/vi').'"', false)
+            ->assertSee('<meta property="og:image" content="', false)
+            ->assertSee('aria-controls="footer-support-menu"', false)
+            ->assertSee('id="footer-support-menu"', false)
+            ->assertSee('aria-controls="footer-policy-menu"', false)
+            ->assertSee('id="footer-policy-menu"', false);
+
+        $this->get('/vi')
+            ->assertOk()
+            ->assertSee('<meta name="description" content="Mật ong và nông sản.">', false)
+            ->assertSee('<meta property="og:locale" content="vi_VN">', false)
+            ->assertSee('hreflang="en" href="'.url('/').'"', false);
+
+        $this->get('/vi/categories/nhat-ky')
+            ->assertOk()
+            ->assertSee('Nhật ký nông trại')
+            ->assertSee('href="'.url('/vi/categories/nhat-ky').'"', false)
+            ->assertSee('hreflang="en" href="'.url('/categories/journal').'"', false);
+
+        app()->setLocale('vi');
+        config(['translatable.locale' => 'vi']);
+        $shopLabels = array_column(app(NavigationData::class)->menu('shop_sidebar'), 'label');
+        $blogLabels = array_column(app(NavigationData::class)->menu('blog_sidebar'), 'label');
+
+        $this->assertContains('Tất cả sản phẩm', $shopLabels);
+        $this->assertContains('Mật ong nguyên chất', $shopLabels);
+        $this->assertNotContains('Tin tức', $shopLabels);
+        $this->assertNotContains('Liên hệ', $shopLabels);
+        $this->assertSame(['Nhật ký nông trại'], $blogLabels);
+
+        $this->get('/products?sort=price_asc')
+            ->assertStatus(301)
+            ->assertRedirect('/collections/all?sort=price_asc');
     }
 
     public function test_reseeding_is_idempotent(): void

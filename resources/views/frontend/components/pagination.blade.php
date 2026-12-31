@@ -13,7 +13,7 @@
                     class="inline-flex min-w-9 items-center justify-center rounded-lg border px-3 py-2 text-sm font-medium transition-colors {{ ! empty($link['active']) ? 'border-clay bg-brand text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-clay/40 hover:text-clay' }}"
                 >{{ strip_tags(html_entity_decode($link['label'] ?? '', ENT_QUOTES | ENT_HTML5)) }}</a>
             @else
-                <span class="inline-flex min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-400">{{ strip_tags(html_entity_decode($link['label'] ?? '', ENT_QUOTES | ENT_HTML5)) }}</span>
+                <span aria-disabled="true" class="inline-flex min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-600">{{ strip_tags(html_entity_decode($link['label'] ?? '', ENT_QUOTES | ENT_HTML5)) }}</span>
             @endif
         @endforeach
     </nav>

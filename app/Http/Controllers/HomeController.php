@@ -28,6 +28,8 @@ class HomeController extends FrontendController
                 return $this->render('frontend.pages.home', [
                     'heading' => __('frontend.latest_posts'),
                     'subheading' => __('frontend.latest_posts_subtitle'),
+                    'metaDescription' => $home->translate(app()->getLocale())?->description
+                        ?? $home->translations()->first()?->description,
                     'template' => [
                         'key' => $template->key,
                         'label' => $template->get('label'),
@@ -47,6 +49,7 @@ class HomeController extends FrontendController
         return $this->render('frontend.pages.home', [
             'heading' => __('frontend.latest_posts'),
             'subheading' => __('frontend.latest_posts_subtitle'),
+            'metaDescription' => null,
             'posts' => $posts,
             'template' => null,
             'blocks' => [],

@@ -3,20 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\ListsPosts;
+use App\Support\LocalizedRoutes;
 use App\Support\PostPresenter;
 use Digbly\Core\Blog\Jobs\IncrementPostViews;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 
 class PostController extends FrontendController
 {
     use ListsPosts;
 
-    public function show(string $slug): View
+    public function show(string $slug): View|RedirectResponse
     {
         $post = $this->publishedPostsQuery()
             ->whereHas('translations', fn (Builder $query) => $query->where('slug', $slug))
             ->firstOrFail();
+
+        if ($redirect = LocalizedRoutes::canonicalRedirect(request(), $post, 'posts')) {
+            return $redirect;
+        }
 
         IncrementPostViews::dispatch($post->getKey());
 

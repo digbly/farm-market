@@ -1957,26 +1957,22 @@
           "display_order": 4,
           "type": "category",
           "category": "pantry"
-        },
+        }
+      ]
+    },
+    {
+      "name": "Blog sidebar",
+      "location": "blog_sidebar",
+      "items": [
         {
           "translations": {
-            "en": "News",
-            "vi": "Tin tức"
+            "en": "Farm journal",
+            "vi": "Nhật ký nông trại"
           },
-          "box_key": "custom",
-          "display_order": 8,
-          "type": "custom",
-          "link": "/categories/journal"
-        },
-        {
-          "translations": {
-            "en": "Contact",
-            "vi": "Liên hệ"
-          },
-          "box_key": "custom",
-          "display_order": 9,
-          "type": "custom",
-          "link": "/contact"
+          "box_key": "post-categories",
+          "display_order": 0,
+          "type": "blog_category",
+          "blog_category": "journal"
         }
       ]
     }

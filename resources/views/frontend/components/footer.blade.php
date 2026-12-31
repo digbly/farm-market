@@ -11,8 +11,8 @@
         'YouTube' => [(string) theme_setting('social_youtube'), 'yt'],
     ], fn (array $social) => $social[0] !== '');
     $columns = [
-        $text('footer_support_title') => $footerSupportNav ?? [],
-        $text('footer_policy_title') => $footerPolicyNav ?? [],
+        ['key' => 'support', 'title' => $text('footer_support_title'), 'items' => $footerSupportNav ?? []],
+        ['key' => 'policy', 'title' => $text('footer_policy_title'), 'items' => $footerPolicyNav ?? []],
     ];
     $heading = 'text-base font-bold uppercase text-honey';
 @endphp
@@ -32,17 +32,18 @@
             </address>
         </div>
 
-        @foreach ($columns as $title => $items)
+        @foreach ($columns as $column)
+            @php $panelId = 'footer-'.$column['key'].'-menu'; @endphp
             {{-- Collapsible on small screens. --}}
             <div x-data="{ open: false }">
                 <h2 class="{{ $heading }}">
-                    <button type="button" class="flex w-full items-center justify-between uppercase sm:pointer-events-none" @click="open = ! open" :aria-expanded="open.toString()">
-                        <span>{{ $title }}</span>
+                    <button type="button" class="flex w-full items-center justify-between uppercase sm:pointer-events-none" @click="open = ! open" :aria-expanded="open.toString()" aria-controls="{{ $panelId }}">
+                        <span>{{ $column['title'] }}</span>
                         <span class="sm:hidden" aria-hidden="true" x-text="open ? '−' : '+'">+</span>
                     </button>
                 </h2>
-                <ul class="mt-4 hidden space-y-2.5 sm:!block" :class="open && '!block'">
-                    @forelse ($items as $item)
+                <ul id="{{ $panelId }}" class="mt-4 hidden space-y-2.5 sm:!block" :class="open && '!block'">
+                    @forelse ($column['items'] as $item)
                         <li>@include('frontend.components.nav-link', ['item' => $item, 'class' => 'inline-flex min-h-6 items-center hover:text-honey'])</li>
                     @empty
                         <li class="text-slate-400">{{ $messages['no_menu_items'] }}</li>

@@ -24,7 +24,7 @@
             <nav class="hidden items-center gap-7 lg:flex" aria-label="{{ $messages['nav_primary'] }}">
                 @foreach ($navMenu as $item)
                     @if (! empty($item['children']))
-                        <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @focusin="open = true" @focusout="if (! $el.contains($event.relatedTarget)) open = false" @keydown.escape="open = false">
+                        <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @focusin="open = true" @focusout="if (! $el.contains($event.relatedTarget)) open = false" @keydown.escape.window="open = false">
                             @include('frontend.components.nav-link', ['item' => $item, 'class' => $navLink])
                             <span class="text-[10px]" aria-hidden="true">&#9662;</span>
                             <div x-show="open" x-cloak class="absolute left-0 top-full z-50 min-w-56 rounded-b-xl border-t-4 border-honey bg-white px-5 py-3 shadow-xl">

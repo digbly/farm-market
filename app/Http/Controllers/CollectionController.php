@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Support\CatalogQuery;
 use App\Support\CategoryPresenter;
+use App\Support\LocalizedRoutes;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Modules\Ecommerce\Models\Category;
 use Modules\Ecommerce\Models\Product;
@@ -19,18 +21,22 @@ class CollectionController extends FrontendController
      */
     public function all(Request $request): View
     {
-        return app(ProductController::class)->index($request);
+        return app(ProductController::class)->catalog($request);
     }
 
     /**
      * A product category with its products and filters.
      */
-    public function show(string $slug, Request $request): View
+    public function show(string $slug, Request $request): View|RedirectResponse
     {
         $category = Category::query()
             ->with('translations')
             ->whereHas('translations', fn (Builder $builder) => $builder->where('slug', $slug))
             ->firstOrFail();
+
+        if ($redirect = LocalizedRoutes::canonicalRedirect($request, $category, 'collections')) {
+            return $redirect;
+        }
 
         $card = CategoryPresenter::card($category);
         $products = $this->catalog->paginate($request, $slug, (int) config('frontend.per_page', 12));

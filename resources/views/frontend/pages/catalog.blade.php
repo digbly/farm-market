@@ -10,6 +10,8 @@
 
 @section('title'){{ $heading }}@endsection
 
+@section('meta_description'){{ \App\Support\PageMeta::description($subheading ?? null) }}@endsection
+
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', ['title' => $heading, 'crumbs' => $category ? [__('frontend.all_products') => $allUrl] : []])
 @endsection

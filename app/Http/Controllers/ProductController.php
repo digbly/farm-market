@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Support\CatalogQuery;
 use App\Support\CategoryPresenter;
+use App\Support\LocalizedRoutes;
 use App\Support\ProductPresenter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,9 +22,20 @@ class ProductController extends FrontendController
     ) {}
 
     /**
-     * All products with filters and sorting.
+     * Legacy catalogue URL: consolidate on `/collections/all`.
      */
-    public function index(Request $request): View
+    public function index(Request $request): RedirectResponse
+    {
+        $url = home_url('collections/all', app()->getLocale());
+        $query = $request->getQueryString();
+
+        return redirect()->to($query ? $url.'?'.$query : $url, 301);
+    }
+
+    /**
+     * All products with filters and sorting, shared with `/collections/all`.
+     */
+    public function catalog(Request $request): View
     {
         return $this->renderCatalog($request, null);
     }
@@ -31,13 +43,17 @@ class ProductController extends FrontendController
     /**
      * A single product with gallery, variants and approved reviews.
      */
-    public function show(string $slug, Request $request): View
+    public function show(string $slug, Request $request): View|RedirectResponse
     {
         $product = Product::query()
             ->published()
             ->with(['translations', 'variants', 'categories.translations'])
             ->whereHas('translations', fn (Builder $builder) => $builder->where('slug', $slug))
             ->firstOrFail();
+
+        if ($redirect = LocalizedRoutes::canonicalRedirect($request, $product, 'products')) {
+            return $redirect;
+        }
 
         $reviews = $this->reviews->approvedFor($product);
 

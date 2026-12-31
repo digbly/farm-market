@@ -2,6 +2,13 @@
 
 @section('title'){{ $post['title'] ?? '' }}@endsection
 
+@section('meta_description'){{ \App\Support\PageMeta::description($post['description'] ?? null) }}@endsection
+
+@section('og_type')article
+@endsection
+
+@section('og_image'){{ $post['thumbnail'] ?? '' }}@endsection
+
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', [
         'title' => $post['title'] ?? '',

@@ -238,6 +238,9 @@ class FrontendTest extends TestCase
             ->assertSee('aria-label="Pagination"', false)
             ->assertSee('href="'.url('/').'?page=1"', false)
             ->assertSeeInOrder(['href="'.url('/').'?page=2"', 'aria-current="page"'], false);
+
+        $this->get('/')
+            ->assertSee('aria-disabled="true"', false);
     }
 
     public function test_comment_requires_valid_input(): void

@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Support\MenuSources\BlogCategoryMenuSource;
 use App\Support\MenuSources\CategoryMenuSource;
 use Digbly\Core\Admin\Actions\Widget\UpdateSidebarWidgets;
 use Digbly\Core\Auth\Models\User;
@@ -492,7 +493,17 @@ class SeedDemoCommand extends Command
 
         foreach ($menus as $data) {
             $menu = Menu::query()->firstOrCreate(['name' => $data['name']]);
-            $this->seedMenuItems($menu, null, $data['items'] ?? []);
+            $keptIds = [];
+            $this->seedMenuItems($menu, null, $data['items'] ?? [], $keptIds);
+
+            // Demo menus follow the dataset exactly so removed entries (for
+            // example shop links moved to their own sidebar location) stay gone
+            // when the seed command is re-run.
+            MenuItem::query()
+                ->where('menu_id', $menu->getKey())
+                ->whereNotIn('id', $keptIds)
+                ->get()
+                ->each(fn (MenuItem $item) => $item->delete());
 
             if (isset($data['location'])) {
                 $locations[$data['location']] = $menu->getKey();
@@ -506,8 +517,10 @@ class SeedDemoCommand extends Command
 
     /**
      * @param  array<int, array<string, mixed>>  $items
+     * @param  list<string>  $keptIds
+     * @return list<string>
      */
-    protected function seedMenuItems(Menu $menu, ?string $parentId, array $items): void
+    protected function seedMenuItems(Menu $menu, ?string $parentId, array $items, array &$keptIds): void
     {
         foreach ($items as $item) {
             $type = $item['type'] ?? 'custom';
@@ -518,6 +531,11 @@ class SeedDemoCommand extends Command
             if ($type === 'category' && isset($this->categories[$item['category'] ?? ''])) {
                 $menuableType = CategoryMenuSource::class;
                 $menuableId = $this->categories[$item['category']]->getKey();
+            }
+
+            if ($type === 'blog_category' && isset($this->blogCategories[$item['blog_category'] ?? ''])) {
+                $menuableType = BlogCategoryMenuSource::class;
+                $menuableId = $this->blogCategories[$item['blog_category']]->getKey();
             }
 
             $model = MenuItem::query()->updateOrCreate(
@@ -537,6 +555,8 @@ class SeedDemoCommand extends Command
                 ],
             );
 
+            $keptIds[] = $model->getKey();
+
             foreach (($item['translations'] ?? []) as $locale => $label) {
                 $model->translations()->updateOrCreate(
                     ['locale' => $locale],
@@ -545,7 +565,7 @@ class SeedDemoCommand extends Command
             }
 
             if (! empty($item['children'])) {
-                $this->seedMenuItems($menu, $model->getKey(), $item['children']);
+                $this->seedMenuItems($menu, $model->getKey(), $item['children'], $keptIds);
             }
         }
     }

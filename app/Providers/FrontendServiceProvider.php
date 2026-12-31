@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Support\BrandData;
 use App\Support\CartManager;
 use App\Support\CategoryPresenter;
+use App\Support\MenuSources\BlogCategoryMenuSource;
 use App\Support\MenuSources\CategoryMenuSource;
 use App\Support\MenuSources\ProductMenuSource;
 use App\Support\NavigationData;
@@ -134,7 +135,7 @@ class FrontendServiceProvider extends ServiceProvider
      */
     protected function registerNavLocations(): void
     {
-        foreach (['primary', 'footer_support', 'footer_policy', 'shop_sidebar'] as $location) {
+        foreach (['primary', 'footer_support', 'footer_policy', 'shop_sidebar', 'blog_sidebar'] as $location) {
             NavMenu::make($location, fn () => [
                 'label' => __('frontend.nav_'.$location),
                 'description' => __('frontend.nav_'.$location.'_description'),
@@ -159,6 +160,15 @@ class FrontendServiceProvider extends ServiceProvider
             'icon' => 'shopping-bag',
             'field' => 'name',
             'priority' => 40,
+        ]);
+
+        // Replace the core blog-category box with a url-aware source so menu
+        // builder items resolve to localized category URLs.
+        MenuBox::make('post-categories', BlogCategoryMenuSource::class, fn () => [
+            'label' => __('frontend.menu_box_blog_categories'),
+            'icon' => 'folder-tree',
+            'field' => 'name',
+            'priority' => 20,
         ]);
     }
 
@@ -311,7 +321,12 @@ class FrontendServiceProvider extends ServiceProvider
 
         view()->composer('frontend.components.blog-sidebar', function ($view): void {
             $view->with('sidebarWidgets', app(SidebarRenderer::class)->payload('sidebar'));
-            $view->with('sidebarMenu', app(NavigationData::class)->menu('shop_sidebar'));
+            $view->with('sidebarMenu', app(NavigationData::class)->menu('blog_sidebar'));
+            $view->with('sidebarCategories', app(SidebarData::class)
+                ->categories()
+                ->map(fn ($category) => PostPresenter::category($category))
+                ->values()
+                ->all());
         });
     }
 

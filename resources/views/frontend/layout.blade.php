@@ -16,6 +16,17 @@
     $showSidebar = ! empty($sidebarWidgets)
         && request()->routeIs('home', '*.home')
         && (string) theme_setting('home_widgets') !== '0';
+
+    $sectionTitle = trim($__env->yieldContent('title'));
+    $documentTitle = $sectionTitle !== '' ? $sectionTitle.' · '.$siteName : $siteName;
+    $sectionDescription = trim($__env->yieldContent('meta_description'));
+    $metaDescription = $sectionDescription !== '' ? $sectionDescription : \App\Support\PageMeta::description();
+    $canonicalUrl = $canonicalUrl ?? \App\Support\LocalizedRoutes::canonical(request());
+    $ogType = trim($__env->yieldContent('og_type')) ?: 'website';
+    $sectionImage = trim($__env->yieldContent('og_image'));
+    $shareImage = $sectionImage !== '' ? $sectionImage : ($siteLogo ?: \App\Support\ThemeMedia::setting('hero_image'));
+    $ogImage = \App\Support\PageMeta::image($shareImage ?: \App\Support\ThemeMedia::asset('logo.svg'));
+    $alternateUrls = \App\Support\LocalizedRoutes::alternates(request());
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -24,7 +35,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>@hasSection('title')@yield('title') · {{ $siteName }}@else{{ $siteName }}@endif</title>
+        <title>{{ $documentTitle }}</title>
+        <meta name="description" content="{{ $metaDescription }}">
+        <link rel="canonical" href="{{ $canonicalUrl }}">
+        <meta property="og:site_name" content="{{ $siteName }}">
+        <meta property="og:type" content="{{ $ogType }}">
+        <meta property="og:title" content="{{ $documentTitle }}">
+        <meta property="og:description" content="{{ $metaDescription }}">
+        <meta property="og:url" content="{{ $canonicalUrl }}">
+        @if ($ogImage !== '')
+            <meta property="og:image" content="{{ $ogImage }}">
+        @endif
+        <meta property="og:locale" content="{{ \App\Support\PageMeta::ogLocale() }}">
+        <meta name="twitter:card" content="{{ $ogImage !== '' ? 'summary_large_image' : 'summary' }}">
+        <meta name="twitter:title" content="{{ $documentTitle }}">
+        <meta name="twitter:description" content="{{ $metaDescription }}">
+        @foreach ($alternateUrls as $code => $url)
+            <link rel="alternate" hreflang="{{ $code }}" href="{{ $url }}">
+        @endforeach
         <link rel="icon" href="{{ asset('images/farm-market/logo.svg') }}" type="image/svg+xml">
 
         {{-- Pages, including 404, must still render before the assets are built. --}}

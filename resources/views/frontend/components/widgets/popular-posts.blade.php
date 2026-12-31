@@ -15,7 +15,7 @@
                     <div class="min-w-0">
                         <a href="{{ $post['url'] ?? '#' }}" class="line-clamp-3 text-sm font-bold leading-5 hover:text-clay">{{ $post['title'] }}</a>
                         @if (! empty($post['created_at']))
-                            <time class="mt-1 block text-xs italic text-slate-500" datetime="{{ $post['created_at'] }}">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('L') }}</time>
+                            <time class="mt-1 block text-xs italic text-slate-500" datetime="{{ $post['created_at'] }}">{{ \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('LL') }}</time>
                         @endif
                     </div>
                 </li>

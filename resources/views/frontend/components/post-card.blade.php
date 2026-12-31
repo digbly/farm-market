@@ -1,5 +1,5 @@
 @php
-    $date = ! empty($post['created_at']) ? \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('dddd, L') : '';
+    $date = ! empty($post['created_at']) ? \Illuminate\Support\Carbon::parse($post['created_at'])->locale(app()->getLocale())->isoFormat('LL') : '';
     $cover = $post['thumbnail'] ?? null;
 @endphp
 <article class="group flex h-full flex-col">

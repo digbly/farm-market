@@ -25,8 +25,9 @@
         $selectedPayment = old('payment_method_id', $paymentMethods[0]['id'] ?? null);
         $noPaymentMethods = count($paymentMethods) === 0;
         $currency = $currency ?? \Modules\Ecommerce\Support\Currency::base();
-        $currencySymbol = $currencySymbol ?? \Modules\Ecommerce\Support\Currency::symbol($currency);
+        $currencySymbol = $currencySymbol ?? \App\Support\Price::symbol($currency);
         $currencyDecimals = (int) ($currencyDecimals ?? \Modules\Ecommerce\Support\Currency::decimals($currency));
+        $vietnameseFormat = \App\Support\Price::usesVietnameseFormat();
         $freeShipping = (bool) ($cartSummary['free_shipping'] ?? false);
         $selectedRate = collect($shippingRates)->first(fn (array $rate) => (string) ($rate['id'] ?? '') === (string) $selectedShipping);
         $selectedShippingAmount = $freeShipping ? 0 : (int) ($selectedRate['amount'] ?? 0);
@@ -39,6 +40,9 @@
             'freeShipping' => $freeShipping,
             'symbol' => $currencySymbol,
             'decimals' => $currencyDecimals,
+            'groupSeparator' => $vietnameseFormat ? '.' : ',',
+            'decimalSeparator' => $vietnameseFormat ? ',' : '.',
+            'symbolSuffix' => $vietnameseFormat,
         ];
         $inputClass = 'w-full border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/20';
         $labelClass = 'block text-sm font-medium text-slate-700';
@@ -64,14 +68,15 @@
                 money(minor) {
                     const value = Math.max(0, Math.round(minor));
                     const factor = this.decimals > 0 ? 10 ** this.decimals : 1;
+                    const group = (text) => text.replace(/\B(?=(\d{3})+(?!\d))/g, this.groupSeparator);
                     let formatted;
                     if (this.decimals > 0) {
-                        const whole = Math.floor(value / factor).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-                        formatted = whole + '.' + String(value % factor).padStart(this.decimals, '0');
+                        const whole = group(Math.floor(value / factor).toString());
+                        formatted = whole + this.decimalSeparator + String(value % factor).padStart(this.decimals, '0');
                     } else {
-                        formatted = value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                        formatted = group(value.toString());
                     }
-                    return this.symbol + formatted;
+                    return this.symbolSuffix ? formatted + ' ' + this.symbol : this.symbol + formatted;
                 },
                 get shippingFormatted() {
                     return this.money(this.freeShipping ? 0 : this.shipping);

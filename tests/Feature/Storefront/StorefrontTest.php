@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\Storefront;
 
+use Digbly\Core\Blog\Enums\PostStatus;
+use Digbly\Core\Blog\Models\Category as BlogCategory;
+use Digbly\Core\Blog\Models\Post;
 use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Language;
 use Digbly\Core\Models\Pages\Page;
@@ -266,8 +269,8 @@ class StorefrontTest extends TestCase
             ->assertViewIs('frontend.pages.checkout')
             ->assertViewHas('shippingRates', fn (array $rates): bool => count($rates) === 2)
             ->assertSee('Vận chuyển')
-            ->assertSee('$30.00')
-            ->assertSee('$220.00')
+            ->assertSee('30,00 US$')
+            ->assertSee('220,00 US$')
             ->assertSee('shipping = 3000', false);
 
         $response->assertSee('value="'.$rate->id.'"', false)
@@ -379,5 +382,121 @@ class StorefrontTest extends TestCase
             ->assertOk()
             ->assertViewIs('frontend.pages.product')
             ->assertSee('Tivi tiếng Việt');
+    }
+
+    public function test_legacy_products_index_redirects_to_all_collections_with_query(): void
+    {
+        $this->get('/products?sort=price_asc')
+            ->assertStatus(301)
+            ->assertRedirect('/collections/all?sort=price_asc');
+
+        Setting::set('multiple_language', 'prefix');
+        Setting::set('language', 'en');
+        Language::query()->firstOrCreate(['code' => 'vi'], ['name' => 'Tiếng Việt', 'is_default' => false]);
+
+        $this->get('/vi/products?sort=price_asc')
+            ->assertStatus(301)
+            ->assertRedirect('/vi/collections/all?sort=price_asc');
+    }
+
+    public function test_cross_locale_slugs_redirect_to_translated_canonical_urls(): void
+    {
+        Setting::set('multiple_language', 'prefix');
+        Setting::set('language', 'en');
+        Language::query()->firstOrCreate(['code' => 'vi'], ['name' => 'Tiếng Việt', 'is_default' => false]);
+
+        [$product] = $this->makeProduct('en-tv', 19000, 22000, 10);
+        $product->translations()->create(['locale' => 'vi', 'name' => 'Tivi', 'slug' => 'vi-tv', 'description' => 'Tivi mô tả']);
+
+        $category = $this->makeCategory('en-cat', 'English cat');
+        $category->translations()->create(['locale' => 'vi', 'name' => 'Danh mục', 'slug' => 'vi-cat']);
+
+        $blogCategory = BlogCategory::query()->create(['is_home' => false]);
+        $blogCategory->translations()->create(['locale' => 'en', 'name' => 'Journal', 'slug' => 'journal']);
+        $blogCategory->translations()->create(['locale' => 'vi', 'name' => 'Nhật ký', 'slug' => 'nhat-ky']);
+
+        $post = Post::query()->create(['status' => PostStatus::Published, 'views' => 0]);
+        $post->translations()->create(['locale' => 'en', 'title' => 'Story', 'slug' => 'story', 'content' => '<p>Body</p>']);
+        $post->translations()->create(['locale' => 'vi', 'title' => 'Chuyện', 'slug' => 'chuyen', 'content' => '<p>Nội dung</p>']);
+
+        $page = Page::query()->create(['status' => 'published']);
+        $page->translations()->create(['locale' => 'en', 'title' => 'About', 'slug' => 'about-us']);
+        $page->translations()->create(['locale' => 'vi', 'title' => 'Giới thiệu', 'slug' => 'gioi-thieu']);
+
+        $this->get('/vi/products/en-tv?ref=1')->assertStatus(301)->assertRedirect('/vi/products/vi-tv?ref=1');
+        $this->get('/products/vi-tv')->assertStatus(301)->assertRedirect('/products/en-tv');
+        $this->get('/vi/collections/en-cat')->assertStatus(301)->assertRedirect('/vi/collections/vi-cat');
+        $this->get('/collections/vi-cat')->assertStatus(301)->assertRedirect('/collections/en-cat');
+        $this->get('/vi/categories/journal')->assertStatus(301)->assertRedirect('/vi/categories/nhat-ky');
+        $this->get('/categories/nhat-ky')->assertStatus(301)->assertRedirect('/categories/journal');
+        $this->get('/vi/posts/story')->assertStatus(301)->assertRedirect('/vi/posts/chuyen');
+        $this->get('/posts/chuyen')->assertStatus(301)->assertRedirect('/posts/story');
+        $this->get('/vi/about-us')->assertStatus(301)->assertRedirect('/vi/gioi-thieu');
+        $this->get('/gioi-thieu')->assertStatus(301)->assertRedirect('/about-us');
+
+        $this->get('/vi/products/vi-tv')->assertOk()->assertSee('Tivi');
+    }
+
+    public function test_language_switcher_and_metadata_use_translated_slugs_and_page_copy(): void
+    {
+        Setting::set('multiple_language', 'prefix');
+        Setting::set('language', 'en');
+        Setting::set('sitename', 'Amber Meadow');
+        Setting::locale('en')->set('description', 'English site description');
+        Language::query()->firstOrCreate(['code' => 'vi'], ['name' => 'Tiếng Việt', 'is_default' => false]);
+        Setting::locale('vi')->set('description', 'Mô tả trang web tiếng Việt');
+
+        [$product] = $this->makeProduct('en-tv', 19000, 22000, 10);
+        $product->translations()->create([
+            'locale' => 'vi',
+            'name' => 'Tivi',
+            'slug' => 'vi-tv',
+            'description' => 'Mô tả sản phẩm',
+        ]);
+
+        $english = $this->get('/products/en-tv')
+            ->assertOk()
+            ->assertSee('<meta name="description" content="A great television.">', false)
+            ->assertSee('<link rel="canonical" href="'.url('/products/en-tv').'">', false)
+            ->assertSee('<meta property="og:type" content="product">', false)
+            ->assertSee('<meta property="og:title" content="Sony Bravia en-tv · Amber Meadow">', false)
+            ->assertSee('<meta property="og:locale" content="en_US">', false)
+            ->assertSee('href="'.url('/vi/products/vi-tv').'"', false);
+
+        $english->assertSee('hreflang="vi"', false);
+
+        $this->get('/vi/products/vi-tv')
+            ->assertOk()
+            ->assertSee('<meta name="description" content="Mô tả sản phẩm">', false)
+            ->assertSee('<link rel="canonical" href="'.url('/vi/products/vi-tv').'">', false)
+            ->assertSee('<meta property="og:locale" content="vi_VN">', false)
+            ->assertSee('href="'.url('/products/en-tv').'"', false)
+            ->assertSee('hreflang="en"', false);
+
+        $this->get('/vi')
+            ->assertOk()
+            ->assertSee('<meta name="description" content="Mô tả trang web tiếng Việt">', false)
+            ->assertSee('<link rel="canonical" href="'.url('/vi').'">', false)
+            ->assertSee('hreflang="en"', false);
+    }
+
+    public function test_vietnamese_prices_use_locale_aware_formatting(): void
+    {
+        Setting::set('multiple_language', 'prefix');
+        Setting::set('language', 'en');
+        Language::query()->firstOrCreate(['code' => 'vi'], ['name' => 'Tiếng Việt', 'is_default' => false]);
+
+        [, $variant] = $this->makeProduct('en-honey', 900, 1100, 5);
+        $product = $variant->product;
+        $product->translations()->create(['locale' => 'vi', 'name' => 'Mật ong', 'slug' => 'mat-ong', 'description' => 'Mô tả']);
+
+        $this->get('/vi/products/mat-ong')
+            ->assertOk()
+            ->assertSee('9,00 US$')
+            ->assertDontSee('$9.00');
+
+        $this->post('/vi/cart/items', ['variant_id' => $variant->id, 'quantity' => 1])->assertRedirect();
+        $this->get('/vi/cart')->assertOk()->assertSee('9,00 US$')->assertDontSee('$9.00');
+        $this->get('/vi/checkout')->assertOk()->assertSee('9,00 US$')->assertDontSee('$9.00');
     }
 }

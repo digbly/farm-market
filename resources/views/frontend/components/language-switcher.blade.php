@@ -2,20 +2,12 @@
     $languages = setting('multiple_language', 'none') === 'prefix'
         ? \Digbly\Core\Models\Language::languages()
         : collect();
-    $segments = request()->segments();
-
-    if ($segments !== [] && $languages->has($segments[0])) {
-        array_shift($segments);
-    }
-
-    $path = implode('/', $segments);
-    $query = request()->getQueryString();
 @endphp
 @if ($languages->count() > 1)
     <nav class="flex items-center gap-2" aria-label="{{ __('frontend.language') }}">
         @foreach ($languages as $code => $language)
             <a
-                href="{{ home_url($path, $code).($query ? '?'.$query : '') }}"
+                href="{{ \App\Support\LocalizedRoutes::alternateUrl(request(), (string) $code) }}"
                 hreflang="{{ $code }}"
                 lang="{{ $code }}"
                 title="{{ $language->name }}"

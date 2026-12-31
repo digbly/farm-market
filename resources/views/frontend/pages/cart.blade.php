@@ -106,7 +106,7 @@
                                         <div class="flex flex-wrap items-baseline gap-2 md:flex-col md:items-center md:gap-0">
                                             <span class="text-sm font-medium text-ink">{{ $unitPrice }}</span>
                                             @if (! empty($comparePrice))
-                                                <span class="text-xs text-slate-400 line-through">{{ $comparePrice }}</span>
+                                                <span class="text-xs text-slate-500 line-through">{{ $comparePrice }}</span>
                                             @endif
                                         </div>
 

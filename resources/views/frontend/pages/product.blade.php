@@ -26,6 +26,13 @@
 
 @section('title'){{ $productName }}@endsection
 
+@section('meta_description'){{ \App\Support\PageMeta::description($product['meta_description'] ?? $product['description'] ?? null) }}@endsection
+
+@section('og_type')product
+@endsection
+
+@section('og_image'){{ $product['image']['url'] ?? '' }}@endsection
+
 @section('breadcrumbs')
     @include('frontend.components.breadcrumbs', [
         'title' => $productName,
